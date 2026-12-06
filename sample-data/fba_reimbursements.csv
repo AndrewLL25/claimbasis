@@ -1,0 +1,9 @@
+approval-date,reimbursement-id,case-id,amazon-order-id,reason,sku,fnsku,asin,product-name,condition,currency-unit,amount-per-unit,amount-total,quantity-reimbursed-cash,quantity-reimbursed-inventory,quantity-reimbursed-total
+2026-10-25T14:22:00Z,1884102931,,,Lost:Warehouse,KG-BOTTLE-32-BLK,X003K9M2A1,B0D8K3M9P1,"Kestrel 32oz Insulated Titanium Bottle — Matte Black",New,USD,5.10,30.60,6,0,6
+2026-10-18T09:11:00Z,1881920442,,,Damaged:Warehouse,KG-PRESS-COFFEE-34,X003K9M2C3,B0D8K3M9P3,"Kestrel Double-Wall Stainless French Press 34oz",New,USD,6.40,25.60,4,0,4
+2026-11-19T18:05:00Z,1899201844,,,Damaged:Warehouse,KG-SPICE-JARS-12,X003K9M2E5,B0D8K3M9P5,"Kestrel Glass Spice Jar Set with Bamboo Lids (12-Pack)",New,USD,4.25,21.25,5,0,5
+2026-11-02T11:30:00Z,1891044291,15829104421,,Missing From Inbound,KG-MAT-SILICONE-2PK,X003K9M2B2,B0D8K3M9P2,"Kestrel Countertop Silicone Drying Mat (2-Pack)",New,USD,2.85,62.70,22,0,22
+2026-10-14T16:40:00Z,1879440120,15780129341,,Lost:Inbound,KG-WALL-PEG-26IN,X003K9M2G7,B0D8K3M9P7,"Kestrel Modular Steel Wall Pegboard Panel (26"" x 26"")",New,USD,8.10,121.50,15,0,15
+2026-09-20T10:15:00Z,1862190441,,,Lost:Inbound,KG-KNIFE-ROLL-8SL,X003K9M2D4,B0D8K3M9P4,"Kestrel Waxed Canvas Chef Knife Roll (8-Slot)",New,USD,5.60,100.80,18,0,18
+2026-11-08T12:00:00Z,1894011220,,114-8820194-5510293,CustomerReturn,KG-BOTTLE-32-BLK,X003K9M2A1,B0D8K3M9P1,"Kestrel 32oz Insulated Titanium Bottle — Matte Black",New,USD,29.85,29.85,1,0,1
+2026-11-22T08:45:00Z,1902184991,,,Damaged:Warehouse,KG-FILTER-MESH-4PK,X003K9M2F6,B0D8K3M9P6,"Kestrel Stainless Pour-Over Mesh Filter (4-Pack)",New,USD,3.35,10.05,3,0,3

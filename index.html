@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Amazon FBA Reimbursement &amp; IDR Manufacturing Cost Audit (0% Commission) | ClaimBasis</title>
+  <meta name="description" content="100% browser-local Amazon FBA reimbursement &amp; IDR manufacturing cost auditor. Drop Seller Central CSV/TSV reports locally with zero upload, zero SP-API bots, and 0% commission — catch 60-day FC losses, 45–105 day unreturned refunds, IDR underpayments, and Cubiscan fee overcharges." />
+  <link rel="canonical" href="https://claimbasis.llandrew0925.workers.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://claimbasis.llandrew0925.workers.dev/" />
+  <meta property="og:title" content="ClaimBasis — Zero-Upload Amazon FBA Reimbursement, IDR Cost-Basis &amp; Cubiscan Audit" />
+  <meta property="og:description" content="Keep 100% of every FBA reimbursement (0% vs. GETIDA's 25% cut). Audit Inventory Ledger, Reimbursements, Customer Returns &amp; Fee Preview locally in your browser with compliant 1-Ticket-1-MSKU case drafts." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ClaimBasis — Zero-Upload Amazon FBA Reimbursement &amp; IDR Cost Auditor" />
+  <meta name="twitter:description" content="Audit Seller Central CSV/TSV reports locally in 10 seconds. 0% commission, zero SP-API bots, zero server uploads." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ClaimBasis — Free Zero-Upload Amazon FBA Reimbursement & IDR Cost-Basis Auditor",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://claimbasis.llandrew0925.workers.dev/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "100% client-side browser tool to audit Amazon Seller Central Inventory Ledger, Reimbursements, Customer Returns, and Fee Preview CSV/TSV reports for 60-day FC lost/damaged inventory, 45–105 day unreturned customer refunds, post-2025 IDR manufacturing cost underpayments, and Cubiscan dimension fee overcharges with zero upload and 0% commission."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" id="brand-logo">
+        <span class="brand-mark">CB</span>
+        <span>ClaimBasis</span>
+      </a>
+      <span class="privacy-note" data-i18n="privacyBadge" title="All Seller Central CSV/TSV &amp; invoice parsing runs locally in your browser. Zero upload, zero SP-API permissions.">
+        100% Local in Browser · Zero Upload · 0% Commission
+      </span>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-lang-toggle" title="Switch English / 中文">中文</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-top-demo" data-i18n="btnLoadDemo">Load 90-Day Sample</button>
+        <a href="#waitlist-panel" class="btn btn-primary btn-sm btn-hide-xs" data-i18n="btnEarlyAccess">Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + Unified Smart Multi-Report Dropzone -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-heading" data-i18n="heroTitle">Audit Your Amazon FBA Reimbursements &amp; IDR Cost Gaps — Locally, With 0% Commission</h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Stop paying GETIDA or Seller Investigators 25% commissions and risking third-party SP-API bots. Drop your Seller Central CSV/TSV reports locally to catch 60-day FC losses, 45–105 day unreturned refunds, lowball IDR manufacturing cost payouts, and Cubiscan fee overcharges — then copy compliant 1-Ticket-1-MSKU Seller Central drafts.
+          </p>
+          <ul class="trust-list">
+            <li><span class="check-dot">✓</span><span data-i18n="trust1"><strong>Zero Upload, Zero TOS Risk:</strong> Pure browser-side JavaScript. No Seller Central user permissions, no automated bot filing, and zero server uploads.</span></li>
+            <li><span class="check-dot">✓</span><span data-i18n="trust2"><strong>Post-2025 IDR Cost-Basis Recovery:</strong> Flags SKUs where Amazon's default estimate underpaid your real factory COGS — and exports a ready-to-upload IDR cost sheet.</span></li>
+            <li><span class="check-dot">✓</span><span data-i18n="trust3"><strong>Exact Netting &amp; Tightened 2026 Windows:</strong> Nets Found (Code F) &amp; prior Reimbursements automatically, enforces 60d / 45–105d / 90d cutoffs, and warns on Jan 2027 Flat/Overhang fees.</span></li>
+          </ul>
+
+          <details class="guide-details">
+            <summary data-i18n="guideSummary">Where to export these 3–4 reports in Seller Central (takes ~60 seconds)</summary>
+            <ol class="guide-list">
+              <li><strong>Inventory Ledger (Detailed View):</strong> <code>Reports → Fulfillment → Inventory Ledger → Download → Detailed View</code> (Last 90–180 days, CSV or TXT)</li>
+              <li><strong>FBA Reimbursements:</strong> <code>Reports → Fulfillment → Payments → Reimbursements → Download</code> (Last 180 days)</li>
+              <li><strong>FBA Customer Returns:</strong> <code>Reports → Fulfillment → Customer Concessions → FBA Customer Returns → Download</code> (Last 120 days)</li>
+              <li><strong>FBA Fee Preview (Optional, for Cubiscan):</strong> <code>Reports → Fulfillment → Payments → Fee Preview → Download</code></li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card upload-card">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Drop Amazon Seller Central CSV or TSV files">
+            <p class="dropzone-title" data-i18n="dropTitle">Drop Seller Central CSV / TSV Report(s) Here</p>
+            <p class="dropzone-meta" data-i18n="dropMeta">Select 1–5 files together — auto-detects Inventory Ledger, Reimbursements, Customer Returns, Fee Preview &amp; SKU COGS CSV</p>
+            <span class="btn btn-primary btn-sm" data-i18n="btnChooseFiles">Choose Seller Central Files</span>
+            <input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" multiple class="hidden" />
+          </div>
+
+          <!-- Live 4-Slot Report Status Grid -->
+          <div class="slot-grid" id="slot-grid">
+            <div class="slot-pill" id="slot-inventory_ledger">
+              <div>
+                <span class="slot-name">1. Inventory Ledger (V2)</span>
+                <span class="slot-meta" id="meta-inventory_ledger">Not loaded</span>
+              </div>
+              <span class="mono" id="icon-inventory_ledger">—</span>
+            </div>
+            <div class="slot-pill" id="slot-reimbursements">
+              <div>
+                <span class="slot-name">2. Reimbursements (V2)</span>
+                <span class="slot-meta" id="meta-reimbursements">Not loaded</span>
+              </div>
+              <span class="mono" id="icon-reimbursements">—</span>
+            </div>
+            <div class="slot-pill" id="slot-customer_returns">
+              <div>
+                <span class="slot-name">3. Customer Returns</span>
+                <span class="slot-meta" id="meta-customer_returns">Not loaded</span>
+              </div>
+              <span class="mono" id="icon-customer_returns">—</span>
+            </div>
+            <div class="slot-pill" id="slot-fee_preview">
+              <div>
+                <span class="slot-name">4. Fee Preview (Cubiscan)</span>
+                <span class="slot-meta" id="meta-fee_preview">Optional</span>
+              </div>
+              <span class="mono" id="icon-fee_preview">—</span>
+            </div>
+          </div>
+
+          <div class="secondary-upload">
+            <span id="cogs-status">Optional: drop COGS/Specs CSV or factory invoice (.txt / .pdf) locally</span>
+            <label for="invoice-file-input" class="btn btn-secondary btn-xs" style="cursor:pointer;">+ Invoice / COGS</label>
+            <input type="file" id="invoice-file-input" accept=".csv,.tsv,.txt,.pdf" class="hidden" />
+          </div>
+
+          <div class="sample-bar">
+            <span class="sample-label" data-i18n="sampleLabel">No reports handy? Run an instant 8-SKU FBA audit:</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sample-load" data-i18n="btnSampleRun">Load 90-Day FBA Sample</button>
+              <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-reset-all">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Workspace -->
+    <section id="results-section" class="results-stack hidden" aria-label="FBA Reimbursement and IDR Audit Workspace">
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-label" data-i18n="kpiRecoverable">Recoverable Now (Open Windows)</div>
+          <div class="kpi-value mono brand" id="kpi-recoverable">$0.00</div>
+          <div class="kpi-sub" id="kpi-recoverable-sub">0 actionable items · 0 1-MSKU tickets</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label" data-i18n="kpiUrgent">Expiring in ≤14 Days (Urgent)</div>
+          <div class="kpi-value mono danger" id="kpi-urgent">$0.00</div>
+          <div class="kpi-sub" id="kpi-urgent-sub">File before 60d / 105d cutoff closes</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label" data-i18n="kpiAnnual">Annual IDR + Cubiscan Uplift</div>
+          <div class="kpi-value mono ok" id="kpi-annual">$0.00/yr</div>
+          <div class="kpi-sub" id="kpi-annual-sub">Forward savings from fixing IDR &amp; dims</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label" data-i18n="kpiSaved">Kept vs. 25% Agency Commission</div>
+          <div class="kpi-value mono ok" id="kpi-saved">$0.00</div>
+          <div class="kpi-sub" id="kpi-saved-sub">0% fee vs. GETIDA / Seller Investigators</div>
+        </div>
+      </div>
+
+      <!-- Reconciliation Integrity Strip -->
+      <div class="integrity-bar" id="integrity-bar">
+        <div class="integrity-items" id="integrity-items"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;">
+            <input type="checkbox" id="chk-anonymize" /> <span data-i18n="maskToggle">Mask SKU / ASIN / Order IDs</span>
+          </label>
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-export-audit-csv" data-i18n="btnExportAudit">Export Audit CSV</button>
+        </div>
+      </div>
+
+      <!-- 2027 Flat Product / Overhang Cliff Banner (Shown if triggered) -->
+      <div id="cliff-2027-banner" class="alert-banner hidden" role="alert">
+        <div class="alert-title">Jan 15, 2027 Amazon FBA Flat Product / Overhang Handling Fee Advisory</div>
+        <div id="cliff-2027-text"></div>
+      </div>
+
+      <!-- Analytics Row -->
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="panel-head">
+            <h2 data-i18n="chartWindowTitle">Claim Window Status &amp; Urgency</h2>
+            <span class="panel-sub" id="audit-date-label">As of —</span>
+          </div>
+          <div class="panel-body" id="window-chart"></div>
+        </div>
+        <div class="card">
+          <div class="panel-head">
+            <h2 data-i18n="chartModuleTitle">Recoverable Now by Audit Module</h2>
+            <span class="panel-sub" data-i18n="chartModuleSub">Exact penny reconciliation · zero double-counting</span>
+          </div>
+          <div class="panel-body">
+            <div class="rule-bars" id="rule-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Tab Interactive Audit Workspace -->
+      <div class="tabs-shell">
+        <nav class="tabs-nav" role="tablist" aria-label="Audit workspace tabs">
+          <button type="button" class="tab-btn active" role="tab" data-tab="claims" id="tab-btn-claims">
+            <span data-i18n="tabClaims">Claims Ledger</span>
+            <span class="tab-count" id="tc-claims">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-tab="idr" id="tab-btn-idr">
+            <span data-i18n="tabIdr">IDR Cost-Basis Audit</span>
+            <span class="tab-count" id="tc-idr">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-tab="cubiscan" id="tab-btn-cubiscan">
+            <span data-i18n="tabCubiscan">Cubiscan &amp; 2026–27 Tiers</span>
+            <span class="tab-count" id="tc-cubiscan">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-tab="tickets" id="tab-btn-tickets">
+            <span data-i18n="tabTickets">1-Ticket-1-MSKU Queue</span>
+            <span class="tab-count" id="tc-tickets">0</span>
+          </button>
+        </nav>
+
+        <!-- TAB 1: Unified Claims Ledger -->
+        <div class="tab-pane active" id="pane-claims" role="tabpanel">
+          <div class="table-controls">
+            <div class="filter-pills" id="claim-filter-pills"></div>
+            <input type="search" id="claim-search" class="search-input" placeholder="Search MSKU, FNSKU, ASIN, Order/Ref ID..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Status &amp; Window</th>
+                  <th>Audit Module</th>
+                  <th>MSKU / FNSKU / ASIN</th>
+                  <th>Event Date &amp; Ref</th>
+                  <th class="num">Units</th>
+                  <th class="num">Recoverable</th>
+                  <th>Evidence &amp; Action</th>
+                </tr>
+              </thead>
+              <tbody id="claims-tbody"></tbody>
+            </table>
+          </div>
+          <div style="padding:11px 18px;font-size:12px;color:var(--ink-soft);" id="claims-footer"></div>
+        </div>
+
+        <!-- TAB 2: IDR Manufacturing Cost-Basis Workbench -->
+        <div class="tab-pane" id="pane-idr" role="tabpanel">
+          <div class="panel-head">
+            <div>
+              <h2>IDR Manufacturing Cost Gap Workbench (Post-March 31, 2025 Policy)</h2>
+              <span class="panel-sub">Edit verified factory COGS (excl. freight/duties/prep) inline — audit totals &amp; Seller Central drafts recalculate live.</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-invoice-parser">Paste / Drop Factory Invoice</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-export-idr-csv">Export IDR Upload CSV</button>
+            </div>
+          </div>
+
+          <!-- Local Zero-Upload Invoice COGS Extractor Drawer -->
+          <div class="invoice-box hidden" id="invoice-extractor-box">
+            <div class="invoice-box-head">
+              <div>
+                <strong style="font-size:13px;">Local Factory Invoice COGS Extractor (Zero Upload)</strong>
+                <div class="panel-sub">Paste commercial invoice text or load the sample invoice — automatically strips Ocean Freight, Customs Duty &amp; Prep per Amazon's Manufacturing Cost rule.</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-load-sample-invoice">Load Sample Invoice</button>
+                <button type="button" class="btn btn-primary btn-xs" id="btn-apply-invoice-text">Extract &amp; Apply COGS</button>
+              </div>
+            </div>
+            <textarea id="invoice-paste-area" class="invoice-textarea" placeholder="Paste supplier commercial invoice text here (SKU / ASIN / Unit Cost lines)..."></textarea>
+            <div id="invoice-parse-feedback" style="font-size:12.5px;color:var(--ok);"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>MSKU / ASIN</th>
+                  <th class="num">Amazon Avg Paid</th>
+                  <th class="num">Verified Mfg Cost (Editable)</th>
+                  <th class="num">Gap / Unit</th>
+                  <th class="num">Retroactive ≤60d</th>
+                  <th class="num">Projected 12-Mo Uplift</th>
+                  <th>IDR Portal Status</th>
+                </tr>
+              </thead>
+              <tbody id="idr-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: Cubiscan & 2026–2027 Size-Tier Audit -->
+        <div class="tab-pane" id="pane-cubiscan" role="tabpanel">
+          <div class="panel-head">
+            <div>
+              <h2>Cubiscan Dimension Drift &amp; 2026–2027 Size-Tier Audit</h2>
+              <span class="panel-sub">Compare Amazon Fee Preview measurements against your true packaged dims (editable inline). 90-day volumes auto-fill from Inventory Ledger Shipments.</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>MSKU / FNSKU</th>
+                  <th>Amazon Cubiscan (Tier &amp; Fee)</th>
+                  <th>Verified Packaged Specs (L × W × H in, lb)</th>
+                  <th>True Tier &amp; Fee</th>
+                  <th class="num">90d Units</th>
+                  <th class="num">90d Refund</th>
+                  <th class="num">Annual Save</th>
+                </tr>
+              </thead>
+              <tbody id="cubiscan-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: 1-Ticket-1-MSKU Filing Queue -->
+        <div class="tab-pane" id="pane-tickets" role="tabpanel">
+          <div class="filing-header-bar">
+            <div>
+              <strong style="font-size:14px;">Compliant 1-Ticket-1-MSKU Seller Central Filing Queue</strong>
+              <div class="panel-sub" id="filing-progress-text">0 of 0 tickets marked filed · $0.00 / $0.00 submitted</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div class="progress-track"><div class="progress-fill" id="filing-progress-bar" style="width:0%"></div></div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-download-all-drafts">Download All Drafts (.txt)</button>
+            </div>
+          </div>
+          <div class="ticket-list" id="ticket-list"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Policy Config + Schema Headers + Founding Waitlist -->
+      <div class="bottom-grid">
+        <div class="card">
+          <div class="panel-head">
+            <h2>Policy Windows &amp; Audit Assumptions</h2>
+            <span class="panel-sub">Aligned to Amazon US 2025–2026 FBA policy (editable)</span>
+          </div>
+          <div class="panel-body">
+            <div class="config-grid">
+              <div class="field">
+                <label for="cfg-asOfDate">Audit Reference Date</label>
+                <input type="date" id="cfg-asOfDate" />
+              </div>
+              <div class="field">
+                <label for="cfg-fcMaxDays">FC Lost/Damaged Window (days)</label>
+                <input type="number" id="cfg-fcMaxDays" min="15" max="365" value="60" />
+              </div>
+              <div class="field">
+                <label for="cfg-retMinDays">Return Wait Floor (days)</label>
+                <input type="number" id="cfg-retMinDays" min="15" max="90" value="45" />
+              </div>
+              <div class="field">
+                <label for="cfg-retMaxDays">Return Claim Cutoff (days)</label>
+                <input type="number" id="cfg-retMaxDays" min="60" max="365" value="105" />
+              </div>
+              <div class="field">
+                <label for="cfg-idrMaxDays">IDR Payout Dispute Window (days)</label>
+                <input type="number" id="cfg-idrMaxDays" min="15" max="180" value="60" />
+              </div>
+              <div class="field">
+                <label for="cfg-defaultCogsPct">Fallback COGS Ratio (% retail)</label>
+                <input type="number" id="cfg-defaultCogsPct" min="5" max="85" value="28" />
+              </div>
+            </div>
+
+            <details style="margin-top:16px;" id="schema-details">
+              <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--brand);">Different marketplace CSV headers (UK / DE / JP / CA)? Inspect &amp; send headers only</summary>
+              <p class="panel-sub" style="margin:6px 0 8px;">Shares <strong>only</strong> column headers — zero SKUs, zero ASINs, zero Order IDs, zero dollar amounts.</p>
+              <div class="config-grid" style="margin-bottom:8px;">
+                <div class="field">
+                  <label for="schema-marketplace">Amazon Marketplace (optional)</label>
+                  <input type="text" id="schema-marketplace" placeholder="e.g. Amazon UK, DE, CA, JP" />
+                </div>
+                <div class="field">
+                  <label for="schema-email">Email to notify when added (optional)</label>
+                  <input type="email" id="schema-email" placeholder="ops@yourbrand.com" />
+                </div>
+              </div>
+              <pre class="schema-preview mono" id="schema-preview">{}</pre>
+              <div class="schema-actions">
+                <button type="button" class="btn btn-primary btn-xs" id="btn-send-schema">Send Anonymized Headers Only</button>
+                <span class="schema-msg" id="schema-msg"></span>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <aside class="waitlist-card" id="waitlist-panel">
+          <div>
+            <h3 id="waitlist-headline">Keep 100% of every FBA reimbursement — $49/mo flat, 0% commission</h3>
+            <p>
+              Joining our founding cohort for privacy-first FBA brands ($25k+/mo GMV) replacing 25% commission agencies.
+            </p>
+            <ul class="waitlist-points">
+              <li>Local multi-page PDF factory invoice OCR → IDR Portal bulk sync</li>
+              <li>Automated weekly 60d / 45–105d deadline calendar before windows close</li>
+              <li>Multi-marketplace support (US, CA, UK, DE, EU) with zero SP-API bot filing</li>
+            </ul>
+          </div>
+          <form class="waitlist-form" id="waitlist-form">
+            <input type="email" id="wl-email" required placeholder="Work email (e.g. ops@yourbrand.com)" />
+            <input type="text" id="wl-gmv" placeholder="Approx. monthly FBA revenue (e.g. $80k/mo)" />
+            <input type="text" id="wl-current" placeholder="Current tool (e.g. GETIDA, SellerBoard, Manual)" />
+            <button type="submit" class="btn btn-accent">Lock Founding Flat Rate ($49/mo · 0% Commission)</button>
+            <div id="wl-msg" style="font-size:12px;color:#9de3d7;min-height:16px;"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick 1-MSKU Case Draft Modal -->
+  <div class="modal-backdrop hidden" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="panel-head">
+        <div>
+          <h2 id="modal-title">1-MSKU Seller Central Case Draft</h2>
+          <span class="panel-sub" id="modal-sub"></span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-modal">Close ✕</button>
+      </div>
+      <div class="panel-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ClaimBasis · 100% Browser-Local Amazon FBA Reimbursement, IDR &amp; Cubiscan Audit — Zero Files Uploaded.</span>
+      <nav class="footer-links" aria-label="FBA Audit Guides">
+        <a href="idr-cost-audit.html">IDR Manufacturing Cost Guide</a>
+        <a href="cubiscan-audit.html">Cubiscan &amp; 2027 Fee Audit</a>
+        <a href="fba-reimbursement-checklist.html">2026 FBA Claim Checklist</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

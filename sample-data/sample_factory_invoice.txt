@@ -1,0 +1,15 @@
+COMMERCIAL MANUFACTURING INVOICE
+Supplier: ShenZhen Precision Houseware Co., Ltd.
+Invoice Number: INV-SZ-2026-8841
+Date: 2026-09-12   Incoterms: EXW Shenzhen (Manufacturing Cost Only)
+------------------------------------------------------------------------
+SKU                  | ASIN       | Qty  | Unit Cost | Line Total
+KG-BOTTLE-32-BLK     | B0D8K3M9P1 | 1200 | $11.40    | $13,680.00
+KG-MAT-SILICONE-2PK  | B0D8K3M9P2 | 2000 | $6.20     | $12,400.00
+KG-SPICE-JARS-12     | B0D8K3M9P5 | 1000 | $9.75     | $9,750.00
+KG-THERM-PRO-DIG     | B0D8K3M9P8 | 1500 | $7.90     | $11,850.00
+------------------------------------------------------------------------
+Ocean Freight (Shenzhen -> Los Angeles)                $2,840.00
+US Customs Duty & Brokerage Fee                        $1,490.00
+FNSKU Polybag Prep & Carton Labeling Fee                 $420.00
+Grand Total Due                                       $52,430.00
