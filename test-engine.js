@@ -88,12 +88,16 @@ assert.strictEqual(audit.summary.nettedReimbursedWhUnits, 15, 'Must net 6+4+5=15
 assert.strictEqual(audit.summary.ignoredTransferRows, 4, 'Must ignore 4 H/K/P disposition transfer rows');
 assert.strictEqual(audit.summary.nettedReimbursedReturnOrders, 1, 'Must net 1 already-reimbursed return order');
 
-// Verify Wait (<45d) & Expired (>60d / >105d) are separated honestly from Recoverable Now
-assert.strictEqual(audit.summary.waitWindowCount, 2, '2 customer returns under 45d must be parked in WAIT_WINDOW');
-assert.strictEqual(audit.summary.expiredCount, 3, '3 expired items (1 FC >60d, 1 IDR >60d, 1 Return >105d) excluded from Recoverable Now');
+// Verify Wait (<60d US) & Expired (>60d FC / >60d IDR / >120d US Return) are separated honestly from Recoverable Now
+assert.strictEqual(audit.summary.waitWindowCount, 2, '2 customer returns under 60d US wait floor must be parked in WAIT_WINDOW');
+assert.strictEqual(audit.summary.expiredCount, 3, '3 expired items (1 FC >60d, 1 IDR >60d, 1 Return >120d) excluded from Recoverable Now');
 assert.ok(audit.summary.urgentCount >= 5, 'Must flag urgent claims expiring within <=14 days');
 assert.strictEqual(audit.summary.cubiscanOverchargedCount, 2, 'Must catch exactly 2 Cubiscan size-tier overcharges');
 assert.strictEqual(audit.summary.flat2027RiskCount, 1, 'Must flag 1 SKU with Jan 2027 Flat Product Handling Fee risk');
+const usRetRule = audit.ruleSummary.find((r) => r.ruleId === 'RETURN_UNREIMBURSED');
+assert.ok(usRetRule.label.includes('60–120d'), 'Default US return rule label must display 60–120d');
+const usRetTicket = audit.tickets.find((t) => t.ruleId === 'RETURN_UNREIMBURSED');
+assert.ok(usRetTicket && usRetTicket.body.includes('60–120 day'), 'Default US return ticket draft must cite 60–120 day window');
 
 // Verify Cubiscan auto-pulled 90d units from Inventory Ledger Shipments (Mat = 215+280+185 = 680; Press = 95+120+75 = 290)
 const matCubi = audit.cubiscanRows.find((r) => r.sku === 'KG-MAT-SILICONE-2PK');
@@ -126,6 +130,23 @@ assert.strictEqual(
   '25% GETIDA commission savings exact match'
 );
 
+// Verify dynamic CA/UK/AU 45-105d override updates WAIT_WINDOW, labels, and ticket drafts without hardcoded 60-120d text
+const intlAudit = eng.runAudit(
+  {
+    inventoryLedgerRows: ledgerParsed.rows,
+    reimbursementRows: reimbParsed.rows,
+    customerReturnRows: retParsed.rows,
+    feePreviewRows: feeParsed.rows,
+    skuMasterMap: eng.parseSkuMasterRows(cogsParsed.rows),
+  },
+  { asOfDate: sample.asOfDate, customerReturnMinDays: 45, customerReturnMaxDays: 105 }
+);
+const intlRetRule = intlAudit.ruleSummary.find((r) => r.ruleId === 'RETURN_UNREIMBURSED');
+assert.ok(intlRetRule.label.includes('45–105d'), 'CA/UK/AU override rule label must dynamically render 45–105d');
+assert.strictEqual(intlAudit.summary.waitWindowCount, 1, 'Under 45-105d override, Day-51 return opens while Day-43 stays in WAIT_WINDOW');
+const intlRetTicket = intlAudit.tickets.find((t) => t.ruleId === 'RETURN_UNREIMBURSED');
+assert.ok(intlRetTicket && intlRetTicket.body.includes('45–105 day'), 'CA/UK/AU override case draft must dynamically render 45–105 day');
+
 // Verify manual 90d units override supersedes Inventory Ledger volume
 const customSkuMaster = eng.parseSkuMasterRows(cogsParsed.rows);
 customSkuMaster['KG-MAT-SILICONE-2PK'].units90d = 1000;
@@ -152,7 +173,7 @@ assert.strictEqual(
 console.log('=== ClaimBasis Engine Regression Test Summary ===');
 console.log(`Recoverable Now (Open Windows): $${audit.summary.recoverableNowTotal.toFixed(2)} (${audit.summary.actionableCount} items across ${audit.summary.ticketCount} 1-MSKU tickets)`);
 console.log(`  - Urgent (<=14d left):        $${audit.summary.urgentTotal.toFixed(2)} (${audit.summary.urgentCount} items)`);
-console.log(`  - Wait (<45d return window):  $${audit.summary.waitWindowTotal.toFixed(2)} (${audit.summary.waitWindowCount} items)`);
+console.log(`  - Wait (<60d US return):      $${audit.summary.waitWindowTotal.toFixed(2)} (${audit.summary.waitWindowCount} items)`);
 console.log(`  - Expired (Missed Leakage):   $${audit.summary.expiredLeakageTotal.toFixed(2)} (${audit.summary.expiredCount} items)`);
 console.log(`  - Annual IDR + Cubiscan Save: $${audit.summary.totalAnnualUplift.toFixed(2)}/yr (IDR $${audit.summary.annualIdrUplift.toFixed(2)} + Cubiscan $${audit.summary.annualCubiscanUplift.toFixed(2)})`);
 console.log(`  - 25% Agency Fee Saved:       $${audit.summary.getidaCommissionSaved.toFixed(2)}`);
@@ -160,4 +181,4 @@ console.log('Rule Breakdown:');
 audit.ruleSummary.forEach((r) => {
   console.log(`  * ${r.label}: $${r.amount.toFixed(2)} (${r.count} items, ${r.units} units)`);
 });
-console.log('PASS: All ClaimBasis engine assertions, penny reconciliations, netting rules & 1-MSKU tickets verified OK.');
+console.log('PASS: All ClaimBasis engine assertions, penny reconciliations, netting rules, dynamic US/Intl windows & 1-MSKU tickets verified OK.');

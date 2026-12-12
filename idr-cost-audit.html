@@ -3,51 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Amazon FBA IDR Manufacturing Cost Audit Guide (Fix Lowball Payouts) | ClaimBasis</title>
-  <meta name="description" content="Audit Amazon FBA IDR manufacturing cost underpayments locally in 10 seconds with zero upload. Catch SKUs where Amazon's default estimate lowballed your real factory COGS, dispute within 60 days, and export a ready-to-upload Manage Your Sourcing Cost CSV." />
+  <title>Free Amazon FBA IDR Manufacturing Cost Audit &amp; Sourcing Cost CSV Generator | ClaimBasis</title>
+  <meta name="description" content="Calculate Amazon FBA IDR manufacturing cost underpayments, strip excluded freight/duty/prep lines from supplier invoices locally, and export a ready-to-upload Manage Your Sourcing Cost bulk CSV — zero upload, 0% commission." />
   <link rel="canonical" href="https://claimbasis.llandrew0925.workers.dev/idr-cost-audit.html" />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://claimbasis.llandrew0925.workers.dev/idr-cost-audit.html" />
-  <meta property="og:title" content="Free Amazon FBA IDR Manufacturing Cost Audit Guide | ClaimBasis" />
-  <meta property="og:description" content="Stop losing 35%–55% on every lost or damaged FBA unit. Audit Amazon's default manufacturing cost estimates vs. your real factory COGS locally with zero upload and 0% commission." />
+  <meta property="og:title" content="Free Amazon FBA IDR Manufacturing Cost Audit &amp; Bulk CSV Generator | ClaimBasis" />
+  <meta property="og:description" content="Stop losing 35%–55% on lost or damaged FBA payouts. Calculate COGS underpayments, parse supplier invoices locally, and download your Manage Your Sourcing Cost CSV." />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "How does Amazon calculate FBA inventory reimbursements since March 31, 2025?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Effective March 31, 2025, Amazon switched lost and damaged FBA inventory reimbursements from estimated retail sale proceeds to Manufacturing Cost — the factory/supplier cost to produce or buy the unit, excluding shipping, freight, customs duties, storage, and prep fees."
-        }
+        "@type": "WebApplication",
+        "name": "ClaimBasis Amazon FBA IDR Manufacturing Cost Calculator & Bulk CSV Generator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://claimbasis.llandrew0925.workers.dev/idr-cost-audit.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free 100% browser-local Amazon FBA IDR manufacturing cost underpayment calculator, commercial invoice parser (automatically stripping freight, customs duties, and prep fees), and Manage Your Sourcing Cost bulk CSV generator."
       },
       {
-        "@type": "Question",
-        "name": "What happens if I leave Manage Your Sourcing Cost blank in the IDR portal?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "If you do not submit verified sourcing costs in Seller Central's Inventory Defect and Reimbursement (IDR) portal, Amazon automatically applies its own Manufacturing Cost Estimate, which frequently undervalues private-label SKUs by 35% to 55%."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How long do I have to dispute an underpaid Amazon FBA reimbursement?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Amazon enforces a 60-day window from the reimbursement approval date to dispute underpaid payouts. Even for payouts older than 60 days, updating Manage Your Sourcing Cost immediately prevents future underpayments on every new warehouse loss."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does ClaimBasis upload my supplier invoices or COGS to any server?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Never. ClaimBasis parses your FBA Reimbursements CSV and factory invoice text 100% locally in browser JavaScript. Your supplier names, factory pricing, and SKU margins never leave your device."
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Amazon calculate FBA inventory reimbursements since March 31, 2025?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Effective March 31, 2025, Amazon switched pre-order lost and damaged FBA inventory reimbursements (inbound, FC operations, and removals) from estimated retail proceeds to Sourcing / Manufacturing Cost — the unit cost paid to a manufacturer or supplier, excluding freight, handling, customs duties, and prep fees. Post-order customer return claims remain valued on refund or replacement amount minus fees (G200213130)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I leave Manage Your Sourcing Cost blank in the IDR portal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you do not submit verified sourcing costs in Seller Central's Inventory Defect and Reimbursement (IDR) portal, Amazon automatically applies its own Manufacturing Cost Estimate, which frequently undervalues private-label SKUs by 35% to 55%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do I have to dispute an underpaid Amazon FBA reimbursement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Amazon US policy (G200213130), you have 60 days after reimbursement issuance to dispute a unit valuation. Even for payouts older than 60 days, updating Manage Your Sourcing Cost immediately raises every future proactive warehouse reimbursement."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ClaimBasis upload my supplier invoices or COGS to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. ClaimBasis parses your supplier invoice text and Reimbursements CSV 100% locally in browser JavaScript. Your factory names, unit costs, and SKU margins never leave your device."
+            }
+          }
+        ]
       }
     ]
   }
@@ -62,27 +79,175 @@
       </a>
       <span class="privacy-note">100% Browser-Local · Zero Upload · 0% Commission</span>
       <div class="topbar-actions">
-        <a href="index.html?demo=sample&amp;tab=idr" class="btn btn-secondary btn-sm">Inspect IDR Demo</a>
-        <a href="index.html" class="btn btn-primary btn-sm">Audit My CSV Free</a>
+        <a href="index.html?demo=sample&amp;tab=idr" class="btn btn-secondary btn-sm btn-hide-xs">Full 8-SKU IDR Demo</a>
+        <a href="index.html" class="btn btn-primary btn-sm">Full FBA Auditor</a>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="seo-hero">
-      <span class="seo-kicker">AMAZON FBA IDR MANUFACTURING COST AUDIT · 2025–2026 POLICY</span>
-      <h1>Fix Amazon FBA IDR Manufacturing Cost Underpayments Before Losing 40% on Every Claim</h1>
+      <span class="seo-kicker">LIVE POST-2025 IDR TOOL · MANUFACTURING COST &amp; BULK CSV BUILDER</span>
+      <h1>Audit Amazon FBA IDR Manufacturing Cost Underpayments &amp; Build Your Bulk Upload CSV</h1>
       <p class="hero-sub">
-        Since Amazon switched lost and damaged FBA payouts to <strong>Manufacturing Cost</strong>, fixing lowball estimates inside the <strong>Inventory Defect and Reimbursement (IDR)</strong> portal often recovers more cash than chasing individual missing-unit tickets — yet 25% commission agencies rarely audit your COGS gaps proactively.
+        Calculate exactly how much Amazon's default <strong>Sourcing Cost estimate</strong> is underpaying per SKU — or paste/drop a factory commercial invoice locally to strip excluded freight, duties &amp; prep lines and export a clean <strong>Manage Your Sourcing Cost</strong> bulk CSV. Zero upload, 0% commission.
       </p>
-      <div class="seo-cta-row">
-        <a href="index.html" class="btn btn-primary">Run Free Local IDR Cost Audit</a>
-        <a href="index.html?demo=sample&amp;tab=idr" class="btn btn-secondary">Open Live 8-SKU IDR Workbench ($2,642/yr Uplift)</a>
+    </section>
+
+    <!-- LIVE INTERACTIVE IDR TOOL WORKBENCH -->
+    <section class="tool-shell" aria-label="Interactive IDR Manufacturing Cost Underpayment Calculator and Invoice CSV Builder">
+      <div class="tool-head">
+        <div>
+          <h2>Interactive IDR Underpayment Calculator &amp; Local Invoice-to-CSV Builder</h2>
+          <span class="panel-sub">Your factory pricing &amp; supplier names never leave your browser tab</span>
+        </div>
+        <div class="tool-tabs" role="tablist" aria-label="IDR tool mode">
+          <button type="button" class="tool-tab-btn active" role="tab" aria-selected="true" data-itab="gap">1. Underpayment Gap Calculator</button>
+          <button type="button" class="tool-tab-btn" role="tab" aria-selected="false" data-itab="invoice">2. Invoice → IDR Bulk CSV</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SINGLE-SKU IDR GAP CALCULATOR -->
+      <div class="tool-body" id="itab-gap">
+        <div class="tool-form-2col">
+          <div class="tool-subcard">
+            <div class="tool-subcard-title"><span>Unit Cost vs. Amazon Payout</span></div>
+            <div class="dim-2col">
+              <div class="field">
+                <label for="idr-cogs">Verified Factory Unit Cost (USD, excl. freight/duty)</label>
+                <input type="number" id="idr-cogs" step="0.01" min="0" value="11.40" />
+              </div>
+              <div class="field">
+                <label for="idr-paid">Amazon Reimbursed / Est. Cost (USD)</label>
+                <input type="number" id="idr-paid" step="0.01" min="0" value="5.10" />
+              </div>
+            </div>
+            <div class="dim-2col">
+              <div class="field">
+                <label for="idr-units60">Units Reimbursed (Last 60 Days)</label>
+                <input type="number" id="idr-units60" step="1" min="0" value="14" />
+              </div>
+              <div class="field">
+                <label for="idr-unitsyr">Expected Lost/Damaged Units / Year</label>
+                <input type="number" id="idr-unitsyr" step="1" min="0" value="85" />
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-subcard">
+            <div class="tool-subcard-title"><span>60-Day Valuation Dispute Window &amp; Case Identifiers</span></div>
+            <div class="dim-2col">
+              <div class="field">
+                <label for="idr-date">Reimbursement Approval Date</label>
+                <input type="date" id="idr-date" />
+              </div>
+              <div class="field">
+                <label for="idr-reimbid">Reimbursement ID (optional)</label>
+                <input type="text" id="idr-reimbid" value="1899412031" />
+              </div>
+            </div>
+            <div class="dim-2col">
+              <div class="field">
+                <label for="idr-sku">MSKU (for 1-MSKU draft)</label>
+                <input type="text" id="idr-sku" value="KG-BOTTLE-32-BLK" />
+              </div>
+              <div class="field">
+                <label for="idr-asin">ASIN (optional)</label>
+                <input type="text" id="idr-asin" value="B0D8K3M9P1" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-kpi-strip">
+          <div class="result-tile accent-danger" id="idr-tile-gap">
+            <div class="result-tile-label">Per-Unit Underpayment</div>
+            <div class="result-tile-value mono" id="idr-res-gap">$6.30</div>
+            <div class="result-tile-sub" id="idr-res-pct">Amazon lowballed COGS by 55.3%</div>
+          </div>
+          <div class="result-tile accent-brand">
+            <div class="result-tile-label">Retroactive ≤60d Dispute</div>
+            <div class="result-tile-value mono" id="idr-res-retro">$88.20</div>
+            <div class="result-tile-sub" id="idr-res-window">Inside 60-day valuation dispute window</div>
+          </div>
+          <div class="result-tile accent-ok">
+            <div class="result-tile-label">Projected 12-Month IDR Uplift</div>
+            <div class="result-tile-value mono" id="idr-res-annual">$535.50/yr</div>
+            <div class="result-tile-sub">Automatic uplift once IDR Portal updated</div>
+          </div>
+          <div class="result-tile">
+            <div class="result-tile-label">Agency Fee Saved (vs. 25%)</div>
+            <div class="result-tile-value mono" id="idr-res-saved">$155.93</div>
+            <div class="result-tile-sub">ClaimBasis = 0% commission</div>
+          </div>
+        </div>
+
+        <div class="status-banner" id="idr-status-banner">
+          <div id="idr-status-text">Enter your factory manufacturing cost and Amazon's payout above.</div>
+        </div>
+
+        <div class="draft-inline-box" id="idr-draft-box">
+          <div class="draft-inline-head">
+            <div>
+              <strong>Ready-to-File 1-MSKU IDR Valuation Dispute Draft (≤60-Day Policy <code>G200213130</code>)</strong>
+              <span class="panel-sub" style="display:block;">Seller Central → Inventory → IDR Portal → Manage Your Sourcing Cost &amp; Get Help</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-xs" id="idr-copy-draft">Copy 1-MSKU Dispute Draft</button>
+          </div>
+          <textarea class="case-textarea" id="idr-draft-text" style="min-height:175px;" readonly></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 2: LOCAL INVOICE PARSER -> MANAGE YOUR SOURCING COST CSV -->
+      <div class="tool-body hidden" id="itab-invoice">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <strong>Paste Commercial Invoice Text or Drop a Local <code>.txt</code> Invoice</strong>
+            <span class="panel-sub" style="display:block;">Automatically isolates FOB/EXW unit manufacturing costs and strips ocean freight, customs duty, tariffs &amp; FNSKU prep fees.</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="inv-load-sample">Load Sample Shenzhen Invoice</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Choose Local .txt File
+              <input type="file" id="inv-file-input" accept=".txt,.csv,text/plain" class="hidden" />
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="inv-parse-btn">Extract Unit COGS Locally</button>
+          </div>
+        </div>
+
+        <textarea class="invoice-textarea" id="inv-textarea" placeholder="Paste commercial invoice text here (SKU | ASIN | Qty | Unit Cost)... or click 'Load Sample Shenzhen Invoice'."></textarea>
+
+        <div id="inv-results" class="hidden" style="display:grid;gap:14px;">
+          <div class="status-banner ok" id="inv-summary-banner">
+            <div id="inv-summary-text"></div>
+            <button type="button" class="btn btn-ok btn-sm" id="inv-download-csv">Download Manage Your Sourcing Cost CSV ↓</button>
+          </div>
+
+          <div class="table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>MSKU</th>
+                  <th>ASIN</th>
+                  <th>Invoice Ref</th>
+                  <th class="num">Verified Unit Manufacturing Cost (USD, Editable)</th>
+                  <th>IDR Compliance</th>
+                </tr>
+              </thead>
+              <tbody id="inv-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="callout-warn" id="inv-excluded-box" style="margin:0;">
+            <strong>Automatically Stripped Non-Manufacturing Lines (Amazon Policy <code>G200213130</code>):</strong>
+            <ul id="inv-excluded-list" style="margin:6px 0 0;padding-left:18px;font-size:12.5px;font-family:var(--font-mono);"></ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <div class="callout-warn">
-      <strong>Critical IDR Invoice Compliance Rule:</strong> Amazon's Manufacturing Cost definition covers strictly the unit cost paid to your manufacturer or wholesale supplier — it explicitly <strong>excludes ocean/air freight, customs duties, tariffs, storage, and FNSKU prep fees</strong>. Submitting a blended landed-cost invoice without itemizing factory unit cost leads to rapid Seller Support rejection.
+      <strong>Critical IDR Invoice Compliance Rule (<code>G200213130</code>):</strong> Amazon's Sourcing Cost definition covers strictly the unit cost paid to your manufacturer or wholesale supplier — it explicitly <strong>excludes ocean/air freight, customs duties, tariffs, storage, and FNSKU prep fees</strong>. Also note: <strong>post-order customer return claims</strong> are still valued on refund/replacement value minus fees, not manufacturing cost.
     </div>
 
     <section class="seo-grid" aria-label="Why IDR manufacturing cost audits matter">
@@ -92,41 +257,31 @@
       </article>
       <article class="card seo-card">
         <h2>2. Recover Retroactive Shortfalls (≤60-Day Window)</h2>
-        <p>Every cash reimbursement paid below your true manufacturing cost within the last <strong>60 days</strong> is eligible for a valuation dispute. ClaimBasis automatically isolates open-window payouts and generates compliant <strong>1-Ticket-1-MSKU</strong> valuation review drafts.</p>
+        <p>Every pre-order reimbursement paid below your true manufacturing cost within the last <strong>60 days</strong> is eligible for a valuation dispute. Note Amazon enforces a 30-day cooldown if you re-submit the same SKU without new invoice documentation.</p>
       </article>
       <article class="card seo-card">
-        <h2>3. Local Factory Invoice Parser (Zero Upload)</h2>
-        <p>Sharing raw supplier invoices with third-party SaaS servers exposes your factory sources and margins. ClaimBasis extracts SKU/ASIN unit costs locally in your browser while automatically stripping freight, customs duty, and prep lines.</p>
+        <h2>3. Zero-Upload Invoice Privacy</h2>
+        <p>Uploading raw supplier invoices to third-party SaaS servers exposes your factories and margins. ClaimBasis extracts SKU/ASIN unit costs locally in your browser while stripping freight, customs duty, and prep lines before generating your upload CSV.</p>
       </article>
       <article class="card seo-card">
-        <h2>4. Compound 12-Month Protection via IDR Bulk CSV</h2>
-        <p>Even if an old reimbursement passed the 60-day cutoff, uploading verified costs to the IDR portal raises every future warehouse lost/damaged payout automatically — with <strong>0% commission</strong> paid to GETIDA or Seller Investigators.</p>
+        <h2>4. Compound 12-Month Protection via Bulk CSV</h2>
+        <p>Past ~50 SKUs, manually editing Amazon's IDR portal is painful. Export your verified SKU table as a clean CSV, upload to <code>Manage Your Sourcing Cost</code>, and raise every future automatic reimbursement with <strong>0% commission</strong>.</p>
       </article>
-    </section>
-
-    <section class="card seo-card" style="margin-bottom:28px;">
-      <h2>How to Run a 60-Second Local IDR Cost-Basis Audit</h2>
-      <ol style="margin:10px 0 0;padding-left:20px;color:var(--ink-muted);font-size:14px;line-height:1.75;">
-        <li>In Seller Central, go to <strong>Reports → Fulfillment → Payments → Reimbursements</strong> and download the last <strong>180 days</strong> as CSV or TXT.</li>
-        <li>Open <a href="index.html" style="color:var(--brand);font-weight:600;">ClaimBasis's browser-local auditor</a> and drop your Reimbursements file (optionally alongside your Inventory Ledger Detailed View CSV).</li>
-        <li>Open the <strong>IDR Cost-Basis Audit</strong> tab, enter your factory unit COGS (or drop/paste a supplier invoice locally), and inspect both <strong>Retroactive ≤60d Disputes</strong> and <strong>Projected 12-Month IDR Uplift</strong>.</li>
-        <li>Click <strong>Export IDR Upload CSV</strong> to update <code>Inventory → IDR Portal → Manage Your Sourcing Cost</code>, then copy the 1-MSKU valuation dispute drafts for open ≤60-day transactions.</li>
-      </ol>
     </section>
 
     <section class="faq-section" aria-label="IDR Manufacturing Cost Audit FAQ">
       <h2>IDR Manufacturing Cost Audit FAQ</h2>
       <details class="faq-item" open>
         <summary>Why is fixing IDR manufacturing cost often more profitable than filing extra tickets?</summary>
-        <p>Because Amazon now proactively reimburses many warehouse-lost and damaged units automatically — at whatever cost basis sits in the IDR portal. If your SKU's factory cost is $11.40 but Amazon's default estimate is $5.10, you silently lose $6.30 on every automatic reimbursement until you upload your supplier invoice.</p>
+        <p>Because Amazon proactively reimburses most warehouse-lost and damaged units automatically — at whatever cost basis sits in the IDR portal. If your SKU's factory cost is $11.40 but Amazon's default estimate is $5.10, you silently lose $6.30 on every automatic reimbursement until you upload your verified sourcing cost.</p>
       </details>
       <details class="faq-item">
         <summary>Can I include sea freight or import duties in my IDR Sourcing Cost?</summary>
-        <p>No. Under Amazon's policy effective March 31, 2025, reimbursable manufacturing cost excludes freight, shipping, customs duties, and prep/packaging services. ClaimBasis's local invoice parser automatically flags and strips those excluded lines before updating your SKU table.</p>
+        <p>No. Under Amazon's policy (<code>G200213130</code>), reimbursable sourcing cost excludes shipping, handling, customs duties, and prep fees. ClaimBasis's local invoice parser automatically flags and excludes those lines before building your CSV.</p>
       </details>
       <details class="faq-item">
         <summary>Do I need to give ClaimBasis SP-API or Seller Central user permissions?</summary>
-        <p>Never. Everything runs strictly inside your browser tab on raw CSV/TSV files you export yourself — zero TOS risk, zero server storage, and zero percentage commission.</p>
+        <p>Never. Everything runs strictly inside your browser tab on raw CSV/TSV files and invoice text you provide locally — zero TOS risk, zero server storage, and zero percentage commission. Compare against 25% agencies on our <a href="getida-alternative.html" style="color:var(--brand);font-weight:600;">GETIDA Alternative calculator</a>.</p>
       </details>
     </section>
   </main>
@@ -134,12 +289,236 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>ClaimBasis · 100% Browser-Local Amazon FBA Reimbursement &amp; IDR Cost-Basis Auditor.</span>
-      <nav class="footer-links" aria-label="FBA Audit Guides">
+      <nav class="footer-links" aria-label="FBA Audit Tools &amp; Guides">
         <a href="index.html">FBA Audit Tool</a>
-        <a href="cubiscan-audit.html">Cubiscan &amp; 2027 Fee Audit</a>
-        <a href="fba-reimbursement-checklist.html">2026 FBA Claim Checklist</a>
+        <a href="cubiscan-audit.html">2027 Flat Fee &amp; Cubiscan Checker</a>
+        <a href="fba-reimbursement-checklist.html">Claim Deadline Calculator &amp; SOP</a>
+        <a href="getida-alternative.html">GETIDA Alternative</a>
       </nav>
     </div>
   </footer>
+
+  <script src="engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const E = window.ClaimBasisEngine;
+      const $ = (id) => document.getElementById(id);
+
+      let extractedItems = [];
+      let currentInvoiceRef = '';
+
+      function escHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function fmtUSD(n) {
+        return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function todayISO() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      // Default reimbursement approval date to 22 days ago so user sees live open dispute window
+      $('idr-date').value = E.addDays(todayISO(), -22);
+
+      // Tabs
+      document.querySelectorAll('[data-itab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.itab;
+          document.querySelectorAll('[data-itab]').forEach((b) => {
+            const active = b.dataset.itab === target;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          $('itab-gap').classList.toggle('hidden', target !== 'gap');
+          $('itab-invoice').classList.toggle('hidden', target !== 'invoice');
+        });
+      });
+
+      // TAB 1: IDR Gap Calculator
+      function computeGap() {
+        const cogs = Math.max(0, parseFloat($('idr-cogs').value) || 0);
+        const paid = Math.max(0, parseFloat($('idr-paid').value) || 0);
+        const units60 = Math.max(0, parseInt($('idr-units60').value, 10) || 0);
+        const unitsYr = Math.max(0, parseInt($('idr-unitsyr').value, 10) || 0);
+        const approvalDate = $('idr-date').value || todayISO();
+        const reimbId = ($('idr-reimbid').value || 'REIMB-ID').trim();
+        const sku = ($('idr-sku').value || 'YOUR-MSKU-01').trim();
+        const asin = ($('idr-asin').value || '').trim();
+
+        const gapPerUnit = E.round2(Math.max(0, cogs - paid));
+        const gapPct = cogs > 0 ? Math.round((gapPerUnit / cogs) * 1000) / 10 : 0;
+        const ageDays = E.daysBetween(approvalDate, todayISO());
+        const daysLeft = 60 - ageDays;
+        const isExpired = daysLeft < 0;
+        const deadlineDate = E.addDays(approvalDate, 60);
+
+        const retro = isExpired ? 0 : E.round2(gapPerUnit * units60);
+        const annual = E.round2(gapPerUnit * unitsYr);
+        const saved25 = E.round2((retro + annual) * 0.25);
+
+        $('idr-res-gap').textContent = fmtUSD(gapPerUnit);
+        $('idr-res-pct').textContent = gapPerUnit > 0
+          ? `Amazon lowballed factory COGS by ${gapPct}%`
+          : 'Payout meets or exceeds verified COGS';
+        $('idr-res-retro').textContent = fmtUSD(retro);
+        $('idr-res-annual').textContent = `${fmtUSD(annual)}/yr`;
+        $('idr-res-saved').textContent = fmtUSD(saved25);
+
+        const tileGap = $('idr-tile-gap');
+        tileGap.classList.remove('accent-danger', 'accent-ok');
+        tileGap.classList.add(gapPerUnit >= 0.5 ? 'accent-danger' : 'accent-ok');
+
+        const banner = $('idr-status-banner');
+        banner.className = 'status-banner';
+
+        if (gapPerUnit < 0.5) {
+          banner.classList.add('ok');
+          $('idr-res-window').textContent = 'No material underpayment (<$0.50/unit)';
+          $('idr-status-text').innerHTML = '<strong>No underpayment gap detected.</strong> Amazon\'s payout is already aligned with your entered factory manufacturing cost.';
+          $('idr-draft-box').classList.add('hidden');
+          return;
+        }
+
+        if (isExpired) {
+          banner.classList.add('warn');
+          $('idr-res-window').textContent = `Expired ${Math.abs(daysLeft)}d past 60d cutoff (${deadlineDate})`;
+          $('idr-status-text').innerHTML = `<strong>Past 60-day retroactive dispute cutoff</strong> (closed ${escHtml(deadlineDate)}), <strong>but still worth ${fmtUSD(annual)}/yr!</strong> Switch to Tab 2 above to generate your <code>Manage Your Sourcing Cost</code> bulk CSV so every future warehouse loss pays <strong>${fmtUSD(cogs)}</strong> instead of <strong>${fmtUSD(paid)}</strong>.`;
+          $('idr-draft-box').classList.add('hidden');
+        } else {
+          banner.classList.add(daysLeft <= 14 ? 'danger' : 'brand');
+          $('idr-res-window').textContent = `${daysLeft}d left in 60d window (closes ${deadlineDate})`;
+          $('idr-status-text').innerHTML = `<strong>Actionable IDR Underpayment:</strong> You have <strong>${daysLeft} day(s)</strong> (until <code>${escHtml(deadlineDate)}</code>) to dispute <strong>${fmtUSD(retro)}</strong> in retroactive shortfalls — plus uploading your invoice to Manage Your Sourcing Cost locks in <strong>+${fmtUSD(annual)}/yr</strong> on future proactive payouts.`;
+          $('idr-draft-box').classList.remove('hidden');
+
+          const fakeClaim = {
+            ruleId: 'IDR_UNDERPAID',
+            sku,
+            fnsku: '',
+            asin,
+            eventDate: approvalDate,
+            reimbId,
+            units: Math.max(1, units60),
+            amazonPaidPerUnit: paid,
+            verifiedCogs: cogs,
+            amount: retro > 0 ? retro : gapPerUnit,
+          };
+          const draft = E.formatCaseDraft({
+            ruleId: 'IDR_UNDERPAID',
+            sku,
+            fnsku: '',
+            asin,
+            title: '',
+            claims: [fakeClaim],
+            totalUnits: Math.max(1, units60),
+            totalAmount: retro > 0 ? retro : gapPerUnit,
+          });
+          $('idr-draft-text').value = `Subject: ${draft.subject}\n\n${draft.body}`;
+        }
+      }
+
+      ['idr-cogs', 'idr-paid', 'idr-units60', 'idr-unitsyr', 'idr-date', 'idr-reimbid', 'idr-sku', 'idr-asin'].forEach((id) => {
+        $(id).addEventListener('input', computeGap);
+        $(id).addEventListener('change', computeGap);
+      });
+
+      $('idr-copy-draft').addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText($('idr-draft-text').value).then(() => {
+            $('idr-copy-draft').textContent = 'Copied ✓';
+            setTimeout(() => { $('idr-copy-draft').textContent = 'Copy 1-MSKU Dispute Draft'; }, 1600);
+          });
+        }
+      });
+
+      // TAB 2: Local Factory Invoice Parser -> Bulk CSV
+      function renderInvoiceItems(excludedLines) {
+        $('inv-summary-text').innerHTML = `<strong>Parsed ${extractedItems.length} SKU manufacturing cost line(s) locally</strong>${currentInvoiceRef ? ` from Invoice <code>${escHtml(currentInvoiceRef)}</code>` : ''} · Excluded <strong>${excludedLines.length}</strong> non-manufacturing line(s) (freight/duty/prep).`;
+        $('inv-tbody').innerHTML = extractedItems.map((it, idx) => `
+          <tr>
+            <td class="mono"><strong>${escHtml(it.sku)}</strong></td>
+            <td class="mono">${escHtml(it.asin || '—')}</td>
+            <td class="mono">${escHtml(currentInvoiceRef || 'INVOICE-LOCAL')}</td>
+            <td class="num">
+              <input type="number" class="inline-num" data-inv-idx="${idx}" step="0.01" min="0" value="${Number(it.manufacturingCost || 0).toFixed(2)}" aria-label="Unit manufacturing cost for ${escHtml(it.sku)}" />
+            </td>
+            <td><span class="badge badge-ok">Excl. Freight/Duty/Prep</span></td>
+          </tr>
+        `).join('');
+
+        $('inv-tbody').querySelectorAll('[data-inv-idx]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const idx = parseInt(inp.dataset.invIdx, 10);
+            if (extractedItems[idx]) extractedItems[idx].manufacturingCost = Math.max(0, parseFloat(inp.value) || 0);
+          });
+        });
+
+        if (excludedLines.length) {
+          $('inv-excluded-box').classList.remove('hidden');
+          $('inv-excluded-list').innerHTML = excludedLines
+            .map((l) => `<li>${escHtml(typeof l === 'string' ? l : l.line)}</li>`)
+            .join('');
+        } else {
+          $('inv-excluded-box').classList.add('hidden');
+        }
+        $('inv-results').classList.remove('hidden');
+      }
+
+      function parseInvoiceNow() {
+        const text = $('inv-textarea').value.trim();
+        if (!text) return;
+        const parsed = E.parseSupplierInvoiceText(text);
+        extractedItems = parsed.items || [];
+        currentInvoiceRef = parsed.invoiceNumber || 'LOCAL-INVOICE';
+        renderInvoiceItems(parsed.excludedLines || []);
+      }
+
+      $('inv-load-sample').addEventListener('click', () => {
+        $('inv-textarea').value = E.buildSampleInvoiceText();
+        parseInvoiceNow();
+      });
+      $('inv-parse-btn').addEventListener('click', parseInvoiceNow);
+      $('inv-file-input').addEventListener('change', () => {
+        const f = $('inv-file-input').files && $('inv-file-input').files[0];
+        if (f) {
+          f.text().then((txt) => {
+            $('inv-textarea').value = txt;
+            parseInvoiceNow();
+          });
+        }
+      });
+
+      $('inv-download-csv').addEventListener('click', () => {
+        if (!extractedItems.length) return;
+        const rowsForExport = extractedItems.map((it) => ({
+          sku: it.sku,
+          fnsku: '',
+          asin: it.asin || '',
+          verifiedCogs: it.manufacturingCost,
+          amazonPaidAvg: 0,
+          gapPerUnit: it.manufacturingCost,
+          retroDisputable60d: 0,
+          projectedAnnualSavings: 0,
+          invoiceRef: currentInvoiceRef || 'LOCAL-INVOICE',
+          needsIdrPortalFix: true,
+        }));
+        const csv = E.generateIDRCsv(rowsForExport);
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `claimbasis-idr-sourcing-cost-${todayISO()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      computeGap();
+    })();
+  </script>
 </body>
 </html>

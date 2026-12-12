@@ -16,13 +16,13 @@
       btnEarlyAccess: 'Early Access',
       heroTitle: 'Audit Your Amazon FBA Reimbursements & IDR Cost Gaps — Locally, With 0% Commission',
       heroSub:
-        'Stop paying GETIDA or Seller Investigators 25% commissions and risking third-party SP-API bots. Drop your Seller Central CSV/TSV reports locally to catch 60-day FC losses, 45–105 day unreturned refunds, lowball IDR manufacturing cost payouts, and Cubiscan fee overcharges — then copy compliant 1-Ticket-1-MSKU Seller Central drafts.',
+        'Stop paying GETIDA or Seller Investigators 25% commissions and risking third-party SP-API bots. Drop your Seller Central CSV/TSV reports locally to catch 60-day FC losses, 60–120 day US unreturned refunds, lowball IDR manufacturing cost payouts, and Cubiscan fee overcharges — then copy compliant 1-Ticket-1-MSKU Seller Central drafts.',
       trust1:
         '<strong>Zero Upload, Zero TOS Risk:</strong> Pure browser-side JavaScript. No Seller Central user permissions, no automated bot filing, and zero server uploads.',
       trust2:
         '<strong>Post-2025 IDR Cost-Basis Recovery:</strong> Flags SKUs where Amazon\'s default estimate underpaid your real factory COGS — and exports a ready-to-upload IDR cost sheet.',
       trust3:
-        '<strong>Exact Netting &amp; Tightened 2026 Windows:</strong> Nets Found (Code F) &amp; prior Reimbursements automatically, enforces 60d / 45–105d / 90d cutoffs, and warns on Jan 2027 Flat/Overhang fees.',
+        '<strong>Exact Netting &amp; Tightened 2026 Windows:</strong> Nets Found (Code F) &amp; prior Reimbursements automatically, enforces US 60d / 60–120d / 90d cutoffs (editable for CA/UK/AU), and warns on Jan 2027 Flat/Overhang fees.',
       guideSummary: 'Where to export these 3–4 reports in Seller Central (takes ~60 seconds)',
       dropTitle: 'Drop Seller Central CSV / TSV Report(s) Here',
       dropMeta:
@@ -51,13 +51,13 @@
       btnEarlyAccess: '预约内测',
       heroTitle: '亚马逊 FBA 零上传本地赔付体检与 IDR 制造成本缺口核查',
       heroSub:
-        '拒绝 GETIDA 等代申诉机构 25% 高额抽佣与第三方 SP-API 机器人封号风险。在本地浏览器直接拖入 Seller Central 导出的 CSV/TSV 报表，秒级核对 60 天仓内丢损、45–105 天未退回退款、IDR 制造成本低估差额及 Cubiscan 尺寸多收费，并生成合规「一票一 MSKU」人工申诉草稿。',
+        '拒绝 GETIDA 等代申诉机构 25% 高额抽佣与第三方 SP-API 机器人封号风险。在本地浏览器直接拖入 Seller Central 导出的 CSV/TSV 报表，秒级核对 60 天仓内丢损、60–120 天美国站未退回退款、IDR 制造成本低估差额及 Cubiscan 尺寸多收费，并生成合规「一票一 MSKU」人工申诉草稿。',
       trust1:
         '<strong>零上传、零账号风控：</strong>纯前端本地解析，无需授权店铺子账号或 SP-API，敏感销售与采购成本绝不离开本机。',
       trust2:
         '<strong>专治 2025 制造成本赔付新规（IDR）：</strong>比对亚马逊默认低估赔付 vs 真实出厂 COGS，标出 60 天内可追补差额并一键导出 IDR 上传清单。',
       trust3:
-        '<strong>精准抵扣 + 2026 严苛窗口预警：</strong>自动冲抵 Found (F 码) 与历史已赔付数量防重复申诉，严控 60 天 / 45–105 天 / 90 天死线并预警 2027 扁平件新费。',
+        '<strong>精准抵扣 + 2026 严苛窗口预警：</strong>自动冲抵 Found (F 码) 与历史已赔付数量防重复申诉，严控美国站 60 天 / 60–120 天 / 90 天死线（可改 CA/UK/AU 45–105 天）并预警 2027 扁平件新费。',
       guideSummary: '如何在 Seller Central 60 秒导出这 3–4 份 V2 报表？',
       dropTitle: '将 Seller Central CSV / TSV 报表拖入此处',
       dropMeta: '支持一次性多选 1–5 份文件 — 自动识别 Inventory Ledger、Reimbursements、Customer Returns、Fee Preview 及 COGS 表',
@@ -419,8 +419,8 @@
   function readConfigInputs() {
     state.config.asOfDate = $('cfg-asOfDate').value || new Date().toISOString().slice(0, 10);
     state.config.fcLostDamagedMaxDays = parseInt($('cfg-fcMaxDays').value, 10) || 60;
-    state.config.customerReturnMinDays = parseInt($('cfg-retMinDays').value, 10) || 45;
-    state.config.customerReturnMaxDays = parseInt($('cfg-retMaxDays').value, 10) || 105;
+    state.config.customerReturnMinDays = parseInt($('cfg-retMinDays').value, 10) || 60;
+    state.config.customerReturnMaxDays = parseInt($('cfg-retMaxDays').value, 10) || 120;
     state.config.idrDisputeMaxDays = parseInt($('cfg-idrMaxDays').value, 10) || 60;
     state.config.defaultCogsRatio = (parseFloat($('cfg-defaultCogsPct').value) || 28) / 100;
   }
@@ -473,11 +473,12 @@
 
   function renderIntegrityBar() {
     const s = state.audit.summary;
+    const retMin = state.config.customerReturnMinDays;
     const chips = [
       `<span class="integrity-chip">Netted Found (Code F): <strong class="mono">${s.nettedFoundUnits} units</strong></span>`,
       `<span class="integrity-chip">Netted Prior Reimbursements: <strong class="mono">${s.nettedReimbursedWhUnits} WH units + ${s.nettedReimbursedReturnOrders} return(s)</strong></span>`,
       `<span class="integrity-chip">Ignored Transfers (H/K/P): <strong class="mono">${s.ignoredTransferRows} rows</strong></span>`,
-      `<span class="integrity-chip">Wait (&lt;45d): <strong class="mono">${fmtUSD(s.waitWindowTotal)} (${s.waitWindowCount})</strong></span>`,
+      `<span class="integrity-chip">Wait (&lt;${retMin}d): <strong class="mono">${fmtUSD(s.waitWindowTotal)} (${s.waitWindowCount})</strong></span>`,
       `<span class="integrity-chip">Expired (Excluded): <strong class="mono">${fmtUSD(s.expiredLeakageTotal)} (${s.expiredCount})</strong></span>`,
     ];
     $('integrity-items').innerHTML = chips.join('');
@@ -504,11 +505,12 @@
   // ---- SVG Chart: Claim Window Urgency Buckets ----
   function renderWindowChart() {
     const s = state.audit.summary;
+    const retMin = state.config.customerReturnMinDays;
     const openOnlyAmt = E.round2(s.recoverableNowTotal - s.urgentTotal);
     const buckets = [
       { label: 'Urgent (≤14d left)', amount: s.urgentTotal, count: s.urgentCount, color: '#b42318', filter: 'URGENT' },
       { label: 'Open Window (Ready)', amount: openOnlyAmt, count: s.openCount, color: '#0f4c5c', filter: 'OPEN' },
-      { label: 'Wait (<45d Return)', amount: s.waitWindowTotal, count: s.waitWindowCount, color: '#a15207', filter: 'WAIT_WINDOW' },
+      { label: `Wait (<${retMin}d Return)`, amount: s.waitWindowTotal, count: s.waitWindowCount, color: '#a15207', filter: 'WAIT_WINDOW' },
       { label: 'Expired (Missed)', amount: s.expiredLeakageTotal, count: s.expiredCount, color: '#8a979f', filter: 'EXPIRED' },
     ];
     const maxVal = Math.max(1, ...buckets.map((b) => b.amount));
@@ -591,6 +593,7 @@
   // ---- TAB 1: Unified Claims Ledger ----
   function renderClaimsTable() {
     const claims = state.audit.claims;
+    const retMin = state.config.customerReturnMinDays;
     const filters = [
       { id: 'ACTIONABLE', label: `Open & Urgent (${state.audit.summary.actionableCount})` },
       { id: 'URGENT', label: `Urgent ≤14d (${state.audit.summary.urgentCount})` },
@@ -598,7 +601,7 @@
       { id: 'IDR_UNDERPAID', label: 'IDR Underpaid' },
       { id: 'RETURN_UNREIMBURSED', label: 'Customer Returns' },
       { id: 'CUBISCAN_OVERCHARGE', label: 'Cubiscan Fees' },
-      { id: 'WAIT_WINDOW', label: `Wait <45d (${state.audit.summary.waitWindowCount})` },
+      { id: 'WAIT_WINDOW', label: `Wait <${retMin}d (${state.audit.summary.waitWindowCount})` },
       { id: 'EXPIRED', label: `Expired (${state.audit.summary.expiredCount})` },
       { id: 'ALL', label: `All (${claims.length})` },
     ];

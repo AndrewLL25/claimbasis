@@ -14,10 +14,10 @@
 
   const DEFAULT_CONFIG = {
     asOfDate: null, // null -> today (YYYY-MM-DD); set explicitly for deterministic audits/demos
-    fcLostDamagedMaxDays: 60, // Amazon Oct 2024 / Oct 2025 policy: 60 days from report date
-    customerReturnMinDays: 45, // Must wait 45 days after refund before manual claim
-    customerReturnMaxDays: 105, // Window closes at day 105 (60 days after day 45)
-    idrDisputeMaxDays: 60, // 60 days from reimbursement approval-date to dispute underpayment
+    fcLostDamagedMaxDays: 60, // Amazon US Oct 2024 policy (GGEV4254LJJ9BAEG): 60 days from report date
+    customerReturnMinDays: 60, // Amazon US G9N934L7Y4SFWPJ4: wait 60 days after refund/replacement (CA/UK/AU: 45)
+    customerReturnMaxDays: 120, // Amazon US G9N934L7Y4SFWPJ4: closes at day 120 (CA/UK/AU: 105)
+    idrDisputeMaxDays: 60, // 60 days from reimbursement approval-date to dispute valuation (G200213130)
     cubiscanLookbackDays: 90, // 90-day FBA fee overcharge lookback
     urgentThresholdDays: 14, // Expiring within <=14 days flagged URGENT
     defaultCogsRatio: 0.28, // Fallback est. manufacturing cost ratio when SKU COGS not entered
@@ -474,7 +474,7 @@
     const invMatch = String(text).match(/Invoice[ \t]*(?:#|No\.?|Number|ID)[ \t]*[:#-]?\s*((?=[A-Z0-9-]*\d)[A-Z0-9-]{4,24})/i);
     if (invMatch) invoiceNumber = invMatch[1];
 
-    const EXCLUDED_RX = /(ocean\s*freight|air\s*freight|shipping|freight|customs|duty|tariff|import\s*tax|prep\s*fee|packaging\s*surcharge|drayage|brokerage|palletization|storage|subtotal|grand\s*total|total\s*due)/i;
+    const EXCLUDED_RX = /(ocean\s*freight|air\s*freight|shipping|freight|customs|duty|tariff|import\s*tax|prep\s*(?:fee|&|services?)|labeling\s*fee|packaging\s*surcharge|drayage|brokerage|palletization|storage|subtotal|grand\s*total|total\s*due)/i;
 
     for (const line of lines) {
       if (EXCLUDED_RX.test(line)) {
@@ -925,13 +925,13 @@
           status = 'WAIT_WINDOW';
           const openDate = returnDate ? addDays(returnDate, cfg.customerReturnMinDays) : '';
           const waitDays = cfg.customerReturnMinDays - ageDays;
-          windowNote = `Too early (${ageDays}d since refund). Wait ${waitDays}d — opens ${openDate} (45–105d rule).`;
+          windowNote = `Too early (${ageDays}d since refund). Wait ${waitDays}d — opens ${openDate} (${cfg.customerReturnMinDays}–${cfg.customerReturnMaxDays}d rule).`;
         } else if (daysLeft < 0) {
           status = 'EXPIRED';
-          windowNote = `Expired ${Math.abs(daysLeft)}d past 105-day customer return claim cutoff.`;
+          windowNote = `Expired ${Math.abs(daysLeft)}d past ${cfg.customerReturnMaxDays}-day customer return claim cutoff.`;
         } else {
           status = daysLeft <= cfg.urgentThresholdDays ? 'URGENT' : 'OPEN';
-          windowNote = `${daysLeft}d left in 45–105d window (closes ${deadlineDate}).`;
+          windowNote = `${daysLeft}d left in ${cfg.customerReturnMinDays}–${cfg.customerReturnMaxDays}d window (closes ${deadlineDate}).`;
         }
       } else {
         // Carrier/Warehouse damaged return — 60 days from return receipt date
@@ -940,8 +940,8 @@
         status = daysLeft < 0 ? 'EXPIRED' : daysLeft <= cfg.urgentThresholdDays ? 'URGENT' : 'OPEN';
         windowNote =
           status === 'EXPIRED'
-            ? `Expired ${Math.abs(daysLeft)}d past 60-day damaged-return window.`
-            : `${daysLeft}d left in 60-day window (closes ${deadlineDate}).`;
+            ? `Expired ${Math.abs(daysLeft)}d past ${cfg.fcLostDamagedMaxDays}-day damaged-return window.`
+            : `${daysLeft}d left in ${cfg.fcLostDamagedMaxDays}-day window (closes ${deadlineDate}).`;
       }
 
       claims.push({
@@ -1202,10 +1202,10 @@
 
     // ---- Pass F: Exact Penny Reconciliation & Summary Metrics ----
     const RULE_LABELS = {
-      FC_LOST_DAMAGED: 'FC Lost & Warehouse Damaged (60d)',
-      IDR_UNDERPAID: 'IDR Manufacturing Cost Underpaid (60d)',
-      RETURN_UNREIMBURSED: 'Customer Returns Unreturned / Damaged (45–105d)',
-      CUBISCAN_OVERCHARGE: 'Cubiscan Size-Tier Fee Overcharge (90d)',
+      FC_LOST_DAMAGED: `FC Lost & Warehouse Damaged (${cfg.fcLostDamagedMaxDays}d)`,
+      IDR_UNDERPAID: `IDR Manufacturing Cost Underpaid (${cfg.idrDisputeMaxDays}d)`,
+      RETURN_UNREIMBURSED: `Customer Returns Unreturned / Damaged (${cfg.customerReturnMinDays}–${cfg.customerReturnMaxDays}d)`,
+      CUBISCAN_OVERCHARGE: `Cubiscan Size-Tier Fee Overcharge (${cfg.cubiscanLookbackDays}d)`,
     };
 
     const ruleTotals = {};
@@ -1250,7 +1250,7 @@
     const getidaCommissionSaved = round2(recoverableNowTotal * (cfg.agencyCommissionPct / 100));
 
     // Build 1-Ticket-1-MSKU Seller Central Filing Queue
-    const tickets = buildCaseTickets(claims, { asOfDate });
+    const tickets = buildCaseTickets(claims, { asOfDate, config: cfg });
 
     // Sort claims: URGENT first (fewest days left), then OPEN (highest $), then WAIT_WINDOW, then EXPIRED
     const statusOrder = { URGENT: 0, OPEN: 1, WAIT_WINDOW: 2, EXPIRED: 3 };
@@ -1353,8 +1353,13 @@
     return tickets;
   }
 
-  function formatCaseDraft(group) {
+  function formatCaseDraft(group, opts) {
     const { ruleId, sku, fnsku, asin, title, claims, totalUnits, totalAmount } = group;
+    const cfg = (opts && opts.config) || DEFAULT_CONFIG;
+    const retMin = cfg.customerReturnMinDays || DEFAULT_CONFIG.customerReturnMinDays;
+    const retMax = cfg.customerReturnMaxDays || DEFAULT_CONFIG.customerReturnMaxDays;
+    const fcMax = cfg.fcLostDamagedMaxDays || DEFAULT_CONFIG.fcLostDamagedMaxDays;
+    const idrMax = cfg.idrDisputeMaxDays || DEFAULT_CONFIG.idrDisputeMaxDays;
     const itemLines = claims.map((c) => {
       if (ruleId === 'FC_LOST_DAMAGED') {
         return `- Event Date: ${c.eventDate} | FC: ${c.fc} | Reference ID: ${c.referenceId} | Unreconciled Qty: ${c.units} unit(s) | Est. Cost Basis: $${c.amount.toFixed(2)}`;
@@ -1375,7 +1380,7 @@
         body: [
           'Hello Amazon FBA Seller Support Team,',
           '',
-          `I am requesting a manual investigation and reimbursement for ${totalUnits} unreconciled unit(s) of a single SKU that were reported lost or damaged in Amazon fulfillment center(s) within the active 60-day claim window.`,
+          `I am requesting a manual investigation and reimbursement for ${totalUnits} unreconciled unit(s) of a single SKU that were reported lost or damaged in Amazon fulfillment center(s) within the active ${fcMax}-day claim window.`,
           '',
           `MSKU: ${sku}`,
           `FNSKU: ${fnsku || '[Insert FNSKU]'}`,
@@ -1410,7 +1415,7 @@
         body: [
           'Hello Amazon FBA Seller Support Team,',
           '',
-          `Please review the following customer return order(s) for MSKU ${sku} (${fnsku || 'N/A'}) where the buyer was refunded over 45 days ago (within the active 45–105 day claim window), yet the inventory was either never returned to FBA or arrived carrier/warehouse damaged with no reimbursement issued:`,
+          `Please review the following customer return order(s) for MSKU ${sku} (${fnsku || 'N/A'}) where the buyer was refunded over ${retMin} days ago (within the active ${retMin}–${retMax} day claim window), yet the inventory was either never returned to FBA or arrived carrier/warehouse damaged with no reimbursement issued:`,
           '',
           `MSKU: ${sku}`,
           `FNSKU: ${fnsku || '[Insert FNSKU]'}`,
@@ -1428,7 +1433,7 @@
           '[Your Name / Brand Operations]',
         ].join('\n'),
         checklist: [
-          'Verify each listed Order ID is at least 45 days past refund date (engine pre-filtered).',
+          `Verify each listed Order ID is at least ${retMin} days past refund date (engine pre-filtered for ${retMin}–${retMax}d window).`,
           'Check Manage FBA Returns in Seller Central to confirm no late return scan in the last 48h.',
           'Submit one case per MSKU to avoid automated bulk-ticket rejection.',
         ],
@@ -1443,7 +1448,7 @@
         body: [
           'Hello Amazon FBA Reimbursement Team,',
           '',
-          `I am requesting a valuation adjustment within the 60-day dispute window for reimbursement(s) issued below our verified manufacturing cost for MSKU ${sku} (${asin || 'N/A'}).`,
+          `I am requesting a valuation adjustment within the ${idrMax}-day dispute window for reimbursement(s) issued below our verified manufacturing cost for MSKU ${sku} (${asin || 'N/A'}).`,
           '',
           `MSKU: ${sku}`,
           `FNSKU: ${fnsku || '[Insert FNSKU]'}`,
@@ -1496,7 +1501,7 @@
       checklist: [
         'Confirm you have active FBA inventory on hand (Amazon requires stock at FC to remeasure).',
         'Optional: attach photo of sealed packaged unit next to a ruler & digital scale.',
-        'Remember: Amazon limits remeasurement requests to 20 per month per account — prioritize highest-volume SKUs first.',
+        'Remember: Amazon enforces a monthly account remeasurement quota and max 2 scans per FNSKU per 60 days (GGL7U4JFSDXUTQAJ) — prioritize highest-volume SKUs first.',
       ],
     };
   }
@@ -1805,26 +1810,26 @@
     const header =
       'return-date,order-id,sku,asin,fnsku,product-name,quantity,fulfillment-center-id,detailed-disposition,reason,status,license-plate-number,refund-amount';
     const rows = [
-      // URGENT (96d old -> 9d left before day 105): Unreturned Bottle refund (2 units)
-      '2026-08-31T15:10:00Z,112-4901823-7741022,KG-BOTTLE-32-BLK,B0D8K3M9P1,X003K9M2A1,"Kestrel 32oz Insulated Titanium Bottle — Matte Black",2,ONT8,NOT_RETURNED,ORDERED_WRONG_ITEM,Unit not returned,,77.98',
-      // URGENT (99d old -> 6d left before day 105): Unreturned French Press refund (1 unit)
-      '2026-08-28T11:45:00Z,113-7782910-1920481,KG-PRESS-COFFEE-34,B0D8K3M9P3,X003K9M2C3,"Kestrel Double-Wall Stainless French Press 34oz",1,DFW7,NOT_RETURNED,NO_REASON_GIVEN,Unit not returned,,44.95',
-      // OPEN (64d old -> 41d left): Unreturned Wall Pegboard (2 units)
-      '2026-10-02T09:20:00Z,114-3091844-8831204,KG-WALL-PEG-26IN,B0D8K3M9P7,X003K9M2G7,"Kestrel Modular Steel Wall Pegboard Panel (26"" x 26"")",2,IND9,NOT_RETURNED,UNWANTED_ITEM,Unit not returned,,129.98',
-      // OPEN (55d old -> 50d left): Unreturned Knife Roll (2 units)
-      '2026-10-11T19:05:00Z,111-6620194-2284910,KG-KNIFE-ROLL-8SL,B0D8K3M9P4,X003K9M2D4,"Kestrel Waxed Canvas Chef Knife Roll (8-Slot)",2,CLT2,NOT_RETURNED,NOT_COMPATIBLE,Unit not returned,,84.00',
+      // URGENT (111d old -> 9d left before day 120): Unreturned Bottle refund (2 units)
+      '2026-08-16T15:10:00Z,112-4901823-7741022,KG-BOTTLE-32-BLK,B0D8K3M9P1,X003K9M2A1,"Kestrel 32oz Insulated Titanium Bottle — Matte Black",2,ONT8,NOT_RETURNED,ORDERED_WRONG_ITEM,Unit not returned,,77.98',
+      // URGENT (114d old -> 6d left before day 120): Unreturned French Press refund (1 unit)
+      '2026-08-13T11:45:00Z,113-7782910-1920481,KG-PRESS-COFFEE-34,B0D8K3M9P3,X003K9M2C3,"Kestrel Double-Wall Stainless French Press 34oz",1,DFW7,NOT_RETURNED,NO_REASON_GIVEN,Unit not returned,,44.95',
+      // OPEN (79d old -> 41d left): Unreturned Wall Pegboard (2 units)
+      '2026-09-17T09:20:00Z,114-3091844-8831204,KG-WALL-PEG-26IN,B0D8K3M9P7,X003K9M2G7,"Kestrel Modular Steel Wall Pegboard Panel (26"" x 26"")",2,IND9,NOT_RETURNED,UNWANTED_ITEM,Unit not returned,,129.98',
+      // OPEN (70d old -> 50d left): Unreturned Knife Roll (2 units)
+      '2026-09-26T19:05:00Z,111-6620194-2284910,KG-KNIFE-ROLL-8SL,B0D8K3M9P4,X003K9M2D4,"Kestrel Waxed Canvas Chef Knife Roll (8-Slot)",2,CLT2,NOT_RETURNED,NOT_COMPATIBLE,Unit not returned,,84.00',
       // OPEN (34d old -> 26d left in 60d damaged-return window): Carrier-Damaged Spice Jars (3 units)
       '2026-11-01T14:30:00Z,113-9021844-6620191,KG-SPICE-JARS-12,B0D8K3M9P5,X003K9M2E5,"Kestrel Glass Spice Jar Set with Bamboo Lids (12-Pack)",3,MDW2,CARRIER_DAMAGED,DAMAGED_BY_CARRIER,Reimbursed? Pending,LPNRR8821904,95.97',
-      // WAIT_WINDOW (28d old -> Opens in 17d): Too early (<45d)! Must NOT claim yet
-      '2026-11-07T10:15:00Z,114-5182044-9012834,KG-PRESS-COFFEE-34,B0D8K3M9P3,X003K9M2C3,"Kestrel Double-Wall Stainless French Press 34oz",1,ONT8,NOT_RETURNED,UNWANTED_ITEM,Unit not returned,,44.95',
-      // WAIT_WINDOW (36d old -> Opens in 9d): Too early (<45d)!
-      '2026-10-30T16:50:00Z,112-8812093-4410922,KG-BOTTLE-32-BLK,B0D8K3M9P1,X003K9M2A1,"Kestrel 32oz Insulated Titanium Bottle — Matte Black",1,CLT2,NOT_RETURNED,NO_REASON_GIVEN,Unit not returned,,38.99',
+      // WAIT_WINDOW (43d old -> Opens in 17d): Too early (<60d US rule)! Must NOT claim yet
+      '2026-10-23T10:15:00Z,114-5182044-9012834,KG-PRESS-COFFEE-34,B0D8K3M9P3,X003K9M2C3,"Kestrel Double-Wall Stainless French Press 34oz",1,ONT8,NOT_RETURNED,UNWANTED_ITEM,Unit not returned,,44.95',
+      // WAIT_WINDOW (51d old -> Opens in 9d): Too early (<60d US rule, though open in CA/UK/AU 45–105d)!
+      '2026-10-15T16:50:00Z,112-8812093-4410922,KG-BOTTLE-32-BLK,B0D8K3M9P1,X003K9M2A1,"Kestrel 32oz Insulated Titanium Bottle — Matte Black",1,CLT2,NOT_RETURNED,NO_REASON_GIVEN,Unit not returned,,38.99',
       // ALREADY REIMBURSED (Order 114-8820194-5510293 matches Reimbursements CSV -> MUST be netted to $0!)
       '2026-09-20T12:15:00Z,114-8820194-5510293,KG-BOTTLE-32-BLK,B0D8K3M9P1,X003K9M2A1,"Kestrel 32oz Insulated Titanium Bottle — Matte Black",1,ONT8,NOT_RETURNED,UNWANTED_ITEM,Unit not returned,,38.99',
       // SELLABLE NORMAL RETURN (returned cleanly -> MUST be ignored!)
       '2026-10-18T11:00:00Z,111-1122334-5566778,KG-THERM-PRO-DIG,B0D8K3M9P8,X003K9M2H8,"Kestrel Instant-Read Digital Meat Thermometer",1,PHX6,SELLABLE,UNWANTED_ITEM,Unit returned to inventory,LPNRR1102938,27.99',
-      // EXPIRED (118d old -> 13d past day 105 cutoff -> honestly excluded from Recoverable Now!)
-      '2026-08-09T08:40:00Z,112-1920481-3349102,KG-KNIFE-ROLL-8SL,B0D8K3M9P4,X003K9M2D4,"Kestrel Waxed Canvas Chef Knife Roll (8-Slot)",1,CLT2,NOT_RETURNED,ORDERED_WRONG_ITEM,Unit not returned,,42.00',
+      // EXPIRED (133d old -> 13d past day 120 US cutoff -> honestly excluded from Recoverable Now!)
+      '2026-07-25T08:40:00Z,112-1920481-3349102,KG-KNIFE-ROLL-8SL,B0D8K3M9P4,X003K9M2D4,"Kestrel Waxed Canvas Chef Knife Roll (8-Slot)",1,CLT2,NOT_RETURNED,ORDERED_WRONG_ITEM,Unit not returned,,42.00',
     ];
     return [header].concat(rows).join('\n');
   }
@@ -1952,11 +1957,14 @@
     addDays,
     detectReportType,
     classifyLedgerReason,
+    toInches,
+    toPounds,
     evaluateFbaSizeTier,
     parseSupplierInvoiceText,
     parseSkuMasterRows,
     runAudit,
     buildCaseTickets,
+    formatCaseDraft,
     generateIDRCsv,
     generateAuditCsv,
     maskId,

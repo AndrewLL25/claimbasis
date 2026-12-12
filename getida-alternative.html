@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GETIDA Alternative (0% Commission, Zero SP-API): 25% Fee Calculator | ClaimBasis</title>
+  <meta name="description" content="Compare GETIDA's 20%–25% FBA reimbursement commission against ClaimBasis's $49/mo flat rate (0% commission, zero SP-API access, browser-local CSV audit). Calculate your annual savings instantly." />
+  <link rel="canonical" href="https://claimbasis.llandrew0925.workers.dev/getida-alternative.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://claimbasis.llandrew0925.workers.dev/getida-alternative.html" />
+  <meta property="og:title" content="GETIDA Alternative (0% Commission, Zero SP-API): 25% Fee Savings Calculator | ClaimBasis" />
+  <meta property="og:description" content="See how much a 20%–25% reimbursement agency commission costs at your FBA volume vs. a flat-fee browser-local audit tool that also fixes post-2025 IDR manufacturing cost gaps." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "FBA Reimbursement Commission Savings Calculator (GETIDA vs ClaimBasis)",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://claimbasis.llandrew0925.workers.dev/getida-alternative.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side calculator comparing 20%-25% Amazon FBA reimbursement agency commissions (GETIDA, Seller Investigators) against Refunzo's 15% tier and ClaimBasis's $49/mo flat zero-commission local audit."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does GETIDA charge for Amazon FBA reimbursements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GETIDA uses performance-based commission pricing — publicly advertised as starting at 20% (with 25% widely reported across standard seller accounts, plus seller forum reports of a $50 per-invoice service fee). Verify current terms directly on GETIDA's pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "At what reimbursement volume does a $49/mo flat-fee tool beat a 25% commission agency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At 25% commission, $49/month ($588/year) breaks even at just $2,352 in annual reimbursements ($196/month). On $15,000 in annual recoveries, a 25% agency takes $3,750 while a $49/mo zero-commission tool costs $588 — saving $3,162 per year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ClaimBasis require SP-API permissions or Seller Central sub-user access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ClaimBasis runs 100% locally in your browser on CSV/TSV reports you export from Seller Central. You never grant third-party SP-API tokens or sub-user access, and you submit compliant 1-Ticket-1-MSKU cases yourself with zero bot risk."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is a managed agency like GETIDA still a better fit than ClaimBasis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you want zero hands-on involvement — including outsourcing multi-round Seller Support follow-ups, escalations, and inbound POD document chasing — and prefer paying out of recovered funds rather than spending 15–30 minutes a month submitting prepared cases, a managed agency can make sense."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">CB</span>
+        <span>ClaimBasis</span>
+      </a>
+      <span class="privacy-note">100% Browser-Local · Zero Upload · 0% Commission</span>
+      <div class="topbar-actions">
+        <a href="index.html?demo=sample" class="btn btn-secondary btn-sm btn-hide-xs">Try 90-Day Sample</a>
+        <a href="index.html" class="btn btn-primary btn-sm">Run Free Local Audit</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="seo-hero">
+      <span class="seo-kicker">ZERO-COMMISSION GETIDA ALTERNATIVE · LOCAL CSV PRIVACY</span>
+      <h1>Stop Paying 25% on FBA Reimbursements: Zero-Commission GETIDA Alternative</h1>
+      <p class="hero-sub">
+        Amazon now automates most routine warehouse reimbursements — yet managed agencies still charge <strong>20%–25% of every dollar recovered</strong> and require Seller Central access. Calculate your exact annual commission leakage below and see how a <strong>15-minute browser-local audit</strong> keeps 100% of your recovery.
+      </p>
+    </section>
+
+    <!-- LIVE INTERACTIVE 25% COMMISSION SAVINGS CALCULATOR -->
+    <section class="tool-shell" aria-label="Interactive FBA Reimbursement Commission Savings Calculator">
+      <div class="tool-head">
+        <div>
+          <h2>25% Agency Commission vs. $49/mo Flat-Fee Savings Calculator</h2>
+          <span class="panel-sub">Client-side math · zero signup · pricing checked Dec 2026</span>
+        </div>
+        <div class="preset-bar">
+          <button type="button" class="preset-btn" data-gmv="250000">$250k/yr Seller</button>
+          <button type="button" class="preset-btn active" data-gmv="1000000">$1M/yr Brand</button>
+          <button type="button" class="preset-btn" data-gmv="3000000">$3M/yr Brand</button>
+          <button type="button" class="preset-btn" data-gmv="10000000">$10M/yr Aggregator</button>
+        </div>
+      </div>
+
+      <div class="tool-body">
+        <div class="tool-form-2col">
+          <div class="tool-subcard">
+            <div class="tool-subcard-title">
+              <span>1. Your Annual FBA Recovery Volume</span>
+              <span class="mono" style="color:var(--brand);" id="ga-rec-pill">$18,000 / yr</span>
+            </div>
+            <div class="field">
+              <label for="ga-gmv">Annual Amazon FBA Gross Sales (USD)</label>
+              <input type="number" id="ga-gmv" step="25000" min="10000" value="1000000" />
+            </div>
+            <input type="range" class="range-input" id="ga-gmv-slider" min="50000" max="10000000" step="50000" value="1000000" aria-label="Annual FBA sales slider" />
+            <div class="dim-2col">
+              <div class="field">
+                <label for="ga-rate">Estimated Recoverable Rate (% of Sales)</label>
+                <input type="number" id="ga-rate" step="0.1" min="0.2" max="5.0" value="1.8" />
+              </div>
+              <div class="field">
+                <label for="ga-direct-rec">Or Enter Annual Recoveries Directly ($)</label>
+                <input type="number" id="ga-direct-rec" step="500" min="0" value="18000" />
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-subcard">
+            <div class="tool-subcard-title"><span>2. Agency Pricing Assumptions</span></div>
+            <div class="dim-2col">
+              <div class="field">
+                <label for="ga-comm">Agency Commission Rate (%)</label>
+                <select id="ga-comm">
+                  <option value="25" selected>25% (Standard Agency Rate)</option>
+                  <option value="20">20% (Advertised Entry Tier)</option>
+                  <option value="15">15% (Discounted / Hybrid Tier)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ga-invfee">Optional Monthly Invoice Fee ($/mo)</label>
+                <input type="number" id="ga-invfee" step="10" min="0" value="0" />
+              </div>
+            </div>
+            <label style="font-size:12.5px;color:var(--ink-muted);display:flex;align-items:flex-start;gap:7px;cursor:pointer;">
+              <input type="checkbox" id="ga-add50" style="margin-top:3px;accent-color:var(--brand);" />
+              <span>Include reported <strong>$50/invoice service fee</strong> ($600/yr if billed monthly; per Dec 2025 <code>r/FulfillmentByAmazon</code> seller reports)</span>
+            </label>
+            <div class="panel-sub" style="margin-top:2px;">
+              Note: No tool or agency can guarantee Amazon payouts — Amazon reviews and decides every claim individually.
+            </div>
+          </div>
+        </div>
+
+        <div class="result-kpi-strip">
+          <div class="result-tile accent-danger">
+            <div class="result-tile-label" id="ga-lbl-agency">Agency Cost (25% Cut)</div>
+            <div class="result-tile-value mono" id="ga-res-agency">$4,500.00</div>
+            <div class="result-tile-sub" id="ga-sub-agency">Paid out of your recovered cash</div>
+          </div>
+          <div class="result-tile accent-ok">
+            <div class="result-tile-label">ClaimBasis Flat Cost</div>
+            <div class="result-tile-value mono">$588.00/yr</div>
+            <div class="result-tile-sub">$49/mo flat · 0% commission · Free local scan</div>
+          </div>
+          <div class="result-tile accent-brand">
+            <div class="result-tile-label">Net Cash You Keep Extra</div>
+            <div class="result-tile-value mono" id="ga-res-savings">$3,912.00/yr</div>
+            <div class="result-tile-sub" id="ga-sub-savings">Effective ClaimBasis cost: 3.3% of recovery</div>
+          </div>
+          <div class="result-tile">
+            <div class="result-tile-label">Break-Even Recovery</div>
+            <div class="result-tile-value mono" id="ga-res-breakeven">$2,352/yr</div>
+            <div class="result-tile-sub" id="ga-sub-breakeven">Just $196/mo in claims beats 25%</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-md);">
+          <table style="font-size:12.5px;">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Pricing (Dec 2026)</th>
+                <th>Account Access</th>
+                <th>IDR Invoice → CSV</th>
+                <th>2027 Flat &amp; Cubiscan</th>
+                <th class="num">Annual Cost</th>
+                <th class="num">Net Kept</th>
+              </tr>
+            </thead>
+            <tbody id="ga-compare-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="status-banner ok">
+          <div>
+            <strong>Test your actual Seller Central CSVs right now for $0:</strong> Drop your Inventory Ledger, Reimbursements, Customer Returns &amp; Fee Preview reports locally in ClaimBasis — zero account connection, zero upload, instant dollar reconciliation.
+          </div>
+          <a href="index.html" class="btn btn-primary btn-sm">Run Free Local Audit →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-grid" aria-label="Honest fit comparison">
+      <article class="card seo-card">
+        <h2>When ClaimBasis Is the Better Choice</h2>
+        <p style="margin-bottom:8px;">Choose a zero-commission browser-local workflow if:</p>
+        <ul style="margin:0;padding-left:18px;color:var(--ink-muted);font-size:13.5px;display:grid;gap:6px;">
+          <li>You recover more than <strong>~$200/month</strong> and refuse to hand over 20%–25% of your own inventory cost.</li>
+          <li>You want <strong>zero SP-API tokens, zero sub-user access</strong>, and zero third-party case-filing bots touching your Seller Central account.</li>
+          <li>You want to fix <strong>post-March 2025 IDR Manufacturing Cost underpayments</strong> using a local factory invoice parser that keeps supplier pricing off third-party servers.</li>
+          <li>You have 15–30 minutes a month (or an in-house VA) to paste prepared <strong>1-Ticket-1-MSKU</strong> drafts into Seller Support.</li>
+        </ul>
+      </article>
+
+      <article class="card seo-card">
+        <h2>When GETIDA (Managed Agency) Still Makes Sense</h2>
+        <p style="margin-bottom:8px;">Be honest about the trade-off — a managed agency can still fit if:</p>
+        <ul style="margin:0;padding-left:18px;color:var(--ink-muted);font-size:13.5px;display:grid;gap:6px;">
+          <li>You want <strong>100% hands-off filing</strong>, multi-round case escalations, and someone else chasing denied Seller Support replies.</li>
+          <li>You ship heavy LTL/FTL inbound volumes requiring extensive Bill of Lading (BOL) and Proof of Delivery (POD) follow-up.</li>
+          <li>You recover very small amounts (&lt;$200/month) and prefer paying strictly out of successful recoveries rather than a monthly software subscription.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="faq-section" aria-label="GETIDA Alternative FAQ">
+      <h2>GETIDA Alternative FAQ</h2>
+      <details class="faq-item" open>
+        <summary>Why are sellers switching away from 25% commission agencies in 2026?</summary>
+        <p>Two major Amazon policy shifts changed the math: (1) Amazon began proactively reimbursing most routine warehouse losses automatically, and (2) pre-order payouts switched from retail proceeds to <strong>Manufacturing Cost</strong> in March 2025. Paying 25% commission on already-smaller manufacturing-cost payouts — while agencies rarely audit your IDR Sourcing Cost portal proactively — leaves far less margin on the table.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How long does self-filing 1-Ticket-1-MSKU claims actually take?</summary>
+        <p>Once ClaimBasis reconciles your CSVs locally, nets Found (<code>Code F</code>) units, enforces the official US <strong>60-day FC</strong> and <strong>60–120 day customer return</strong> windows, and writes each 1-MSKU case draft with exact Reference IDs, submitting a ticket in Seller Central takes ~2–3 minutes. Even 10–15 monthly cases take under 40 minutes while saving thousands per year.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I try ClaimBasis before paying anything?</summary>
+        <p>Yes. The entire browser-local multi-report auditor on <a href="index.html" style="color:var(--brand);font-weight:600;">ClaimBasis</a>, the <a href="idr-cost-audit.html" style="color:var(--brand);font-weight:600;">IDR Invoice-to-CSV builder</a>, and the <a href="cubiscan-audit.html" style="color:var(--brand);font-weight:600;">2027 Flat Product &amp; Cubiscan checker</a> are free to test right now with no login or credit card.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ClaimBasis · 100% Browser-Local Amazon FBA Reimbursement &amp; IDR Auditor (Not affiliated with GETIDA or Amazon).</span>
+      <nav class="footer-links" aria-label="FBA Audit Tools &amp; Guides">
+        <a href="index.html">FBA Audit Tool</a>
+        <a href="cubiscan-audit.html">2027 Flat Fee &amp; Cubiscan Checker</a>
+        <a href="idr-cost-audit.html">IDR Cost &amp; CSV Generator</a>
+        <a href="fba-reimbursement-checklist.html">Claim Deadline Calculator &amp; SOP</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      function fmtUSD(n) {
+        return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function fmtIntUSD(n) {
+        return '$' + Math.round(Number(n || 0)).toLocaleString('en-US');
+      }
+
+      let syncSource = 'gmv';
+
+      function compute() {
+        const gmv = Math.max(0, parseFloat($('ga-gmv').value) || 0);
+        const ratePct = Math.max(0, parseFloat($('ga-rate').value) || 0);
+        let recovered = Math.max(0, parseFloat($('ga-direct-rec').value) || 0);
+
+        if (syncSource === 'gmv') {
+          recovered = Math.round(gmv * (ratePct / 100));
+          $('ga-direct-rec').value = recovered;
+        }
+
+        const commPct = parseFloat($('ga-comm').value) || 25;
+        const extraMonthly = Math.max(0, parseFloat($('ga-invfee').value) || 0);
+        const annualExtra = extraMonthly * 12;
+
+        const agencyCost = recovered * (commPct / 100) + annualExtra;
+        const cbCost = 588; // $49/mo * 12
+        const savings = Math.max(0, agencyCost - cbCost);
+        const effPct = recovered > 0 ? ((cbCost / recovered) * 100).toFixed(1) : '0.0';
+        const breakeven = commPct > 0 ? Math.max(0, (cbCost - annualExtra) / (commPct / 100)) : 0;
+
+        $('ga-rec-pill').textContent = `${fmtIntUSD(recovered)} / yr`;
+        $('ga-lbl-agency').textContent = `Agency Cost (${commPct}% Cut${annualExtra > 0 ? ' + Fees' : ''})`;
+        $('ga-res-agency').textContent = fmtUSD(agencyCost);
+        $('ga-sub-agency').textContent = annualExtra > 0
+          ? `${fmtUSD(recovered * (commPct / 100))} commission + ${fmtUSD(annualExtra)} invoice fees`
+          : `Paid directly out of ${fmtIntUSD(recovered)} recovered`;
+        $('ga-res-savings').textContent = `${fmtUSD(savings)}/yr`;
+        $('ga-sub-savings').textContent = recovered > 0
+          ? `Effective ClaimBasis rate: ${effPct}% of recovered funds`
+          : 'Enter recovery volume above';
+        $('ga-res-breakeven').textContent = breakeven <= 0 ? 'Day 1 ($0)' : `${fmtIntUSD(breakeven)}/yr`;
+        $('ga-sub-breakeven').textContent = breakeven <= 0
+          ? `Invoice fees (${fmtIntUSD(annualExtra)}/yr) already exceed $588/yr`
+          : `Just ${fmtIntUSD(breakeven / 12)}/mo beats ${commPct}%`;
+
+        // Comparison rows (dated Dec 2026 public pricing)
+        const getida25 = recovered * 0.25 + annualExtra;
+        const si25 = recovered * 0.25;
+        const refunzo15 = recovered * 0.15;
+        const rows = [
+          {
+            name: 'ClaimBasis',
+            model: '$49/mo ($588/yr) · 0% cut',
+            spapi: 'None (Local CSV)',
+            idr: 'Yes (Invoice → CSV)',
+            cubi: 'Yes (2026 + 2027 Flat)',
+            cost: cbCost,
+            keep: Math.max(0, recovered - cbCost),
+            highlight: true,
+          },
+          {
+            name: 'GETIDA',
+            model: '20%–25% cut' + (annualExtra ? ' + $50/mo' : ''),
+            spapi: 'SP-API + sub-user',
+            idr: 'Manual / varies',
+            cubi: 'Managed review',
+            cost: getida25,
+            keep: Math.max(0, recovered - getida25),
+            highlight: false,
+          },
+          {
+            name: 'Seller Investigators',
+            model: '~25% commission',
+            spapi: 'SP-API + auth',
+            idr: 'Manual / varies',
+            cubi: 'Fee alerts (suite)',
+            cost: si25,
+            keep: Math.max(0, recovered - si25),
+            highlight: false,
+          },
+          {
+            name: 'Refunzo',
+            model: 'Up to 15% (capped tiers)',
+            spapi: 'Seller Central OAuth',
+            idr: 'Basic estimator',
+            cubi: 'Managed review',
+            cost: refunzo15,
+            keep: Math.max(0, recovered - refunzo15),
+            highlight: false,
+          },
+        ];
+
+        $('ga-compare-tbody').innerHTML = rows.map((r) => `
+          <tr class="${r.highlight ? 'compare-highlight' : ''}">
+            <td><strong>${r.name}</strong></td>
+            <td>${r.model}</td>
+            <td>${r.spapi}</td>
+            <td>${r.idr}</td>
+            <td>${r.cubi}</td>
+            <td class="num mono">${fmtUSD(r.cost)}</td>
+            <td class="num mono" style="color:${r.highlight ? 'var(--ok)' : 'var(--ink)'};">${fmtUSD(r.keep)}</td>
+          </tr>
+        `).join('');
+      }
+
+      $('ga-gmv').addEventListener('input', () => {
+        syncSource = 'gmv';
+        $('ga-gmv-slider').value = Math.min(10000000, Math.max(50000, parseFloat($('ga-gmv').value) || 50000));
+        compute();
+      });
+      $('ga-gmv-slider').addEventListener('input', () => {
+        syncSource = 'gmv';
+        $('ga-gmv').value = $('ga-gmv-slider').value;
+        compute();
+      });
+      $('ga-rate').addEventListener('input', () => {
+        syncSource = 'gmv';
+        compute();
+      });
+      $('ga-direct-rec').addEventListener('input', () => {
+        syncSource = 'direct';
+        compute();
+      });
+      $('ga-comm').addEventListener('change', compute);
+      $('ga-invfee').addEventListener('input', () => {
+        $('ga-add50').checked = parseFloat($('ga-invfee').value) === 50;
+        compute();
+      });
+      $('ga-add50').addEventListener('change', () => {
+        $('ga-invfee').value = $('ga-add50').checked ? '50' : '0';
+        compute();
+      });
+
+      document.querySelectorAll('[data-gmv]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-gmv]').forEach((b) => b.classList.toggle('active', b === btn));
+          syncSource = 'gmv';
+          $('ga-gmv').value = btn.dataset.gmv;
+          $('ga-gmv-slider').value = btn.dataset.gmv;
+          compute();
+        });
+      });
+
+      compute();
+    })();
+  </script>
+</body>
+</html>

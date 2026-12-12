@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free Amazon FBA Reimbursement &amp; IDR Manufacturing Cost Audit (0% Commission) | ClaimBasis</title>
-  <meta name="description" content="100% browser-local Amazon FBA reimbursement &amp; IDR manufacturing cost auditor. Drop Seller Central CSV/TSV reports locally with zero upload, zero SP-API bots, and 0% commission — catch 60-day FC losses, 45–105 day unreturned refunds, IDR underpayments, and Cubiscan fee overcharges." />
+  <meta name="description" content="100% browser-local Amazon FBA reimbursement &amp; IDR manufacturing cost auditor. Drop Seller Central CSV/TSV reports locally with zero upload, zero SP-API bots, and 0% commission — catch 60-day FC losses, 60–120 day US unreturned refunds, IDR underpayments, and Cubiscan fee overcharges." />
   <link rel="canonical" href="https://claimbasis.llandrew0925.workers.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://claimbasis.llandrew0925.workers.dev/" />
@@ -27,7 +27,7 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "100% client-side browser tool to audit Amazon Seller Central Inventory Ledger, Reimbursements, Customer Returns, and Fee Preview CSV/TSV reports for 60-day FC lost/damaged inventory, 45–105 day unreturned customer refunds, post-2025 IDR manufacturing cost underpayments, and Cubiscan dimension fee overcharges with zero upload and 0% commission."
+    "description": "100% client-side browser tool to audit Amazon Seller Central Inventory Ledger, Reimbursements, Customer Returns, and Fee Preview CSV/TSV reports for 60-day FC lost/damaged inventory, 60–120 day US unreturned customer refunds, post-2025 IDR manufacturing cost underpayments, and Cubiscan dimension fee overcharges with zero upload and 0% commission."
   }
   </script>
 </head>
@@ -56,12 +56,12 @@
         <div>
           <h1 id="hero-heading" data-i18n="heroTitle">Audit Your Amazon FBA Reimbursements &amp; IDR Cost Gaps — Locally, With 0% Commission</h1>
           <p class="hero-sub" data-i18n="heroSub">
-            Stop paying GETIDA or Seller Investigators 25% commissions and risking third-party SP-API bots. Drop your Seller Central CSV/TSV reports locally to catch 60-day FC losses, 45–105 day unreturned refunds, lowball IDR manufacturing cost payouts, and Cubiscan fee overcharges — then copy compliant 1-Ticket-1-MSKU Seller Central drafts.
+            Stop paying GETIDA or Seller Investigators 25% commissions and risking third-party SP-API bots. Drop your Seller Central CSV/TSV reports locally to catch 60-day FC losses, 60–120 day US unreturned refunds, lowball IDR manufacturing cost payouts, and Cubiscan fee overcharges — then copy compliant 1-Ticket-1-MSKU Seller Central drafts.
           </p>
           <ul class="trust-list">
             <li><span class="check-dot">✓</span><span data-i18n="trust1"><strong>Zero Upload, Zero TOS Risk:</strong> Pure browser-side JavaScript. No Seller Central user permissions, no automated bot filing, and zero server uploads.</span></li>
             <li><span class="check-dot">✓</span><span data-i18n="trust2"><strong>Post-2025 IDR Cost-Basis Recovery:</strong> Flags SKUs where Amazon's default estimate underpaid your real factory COGS — and exports a ready-to-upload IDR cost sheet.</span></li>
-            <li><span class="check-dot">✓</span><span data-i18n="trust3"><strong>Exact Netting &amp; Tightened 2026 Windows:</strong> Nets Found (Code F) &amp; prior Reimbursements automatically, enforces 60d / 45–105d / 90d cutoffs, and warns on Jan 2027 Flat/Overhang fees.</span></li>
+            <li><span class="check-dot">✓</span><span data-i18n="trust3"><strong>Exact Netting &amp; Tightened 2026 Windows:</strong> Nets Found (Code F) &amp; prior Reimbursements automatically, enforces US 60d / 60–120d / 90d cutoffs (editable for CA/UK/AU), and warns on Jan 2027 Flat/Overhang fees.</span></li>
           </ul>
 
           <details class="guide-details">
@@ -144,7 +144,7 @@
         <div class="card kpi-card">
           <div class="kpi-label" data-i18n="kpiUrgent">Expiring in ≤14 Days (Urgent)</div>
           <div class="kpi-value mono danger" id="kpi-urgent">$0.00</div>
-          <div class="kpi-sub" id="kpi-urgent-sub">File before 60d / 105d cutoff closes</div>
+          <div class="kpi-sub" id="kpi-urgent-sub">File before 60d / 120d cutoff closes</div>
         </div>
         <div class="card kpi-card">
           <div class="kpi-label" data-i18n="kpiAnnual">Annual IDR + Cubiscan Uplift</div>
@@ -348,12 +348,12 @@
                 <input type="number" id="cfg-fcMaxDays" min="15" max="365" value="60" />
               </div>
               <div class="field">
-                <label for="cfg-retMinDays">Return Wait Floor (days)</label>
-                <input type="number" id="cfg-retMinDays" min="15" max="90" value="45" />
+                <label for="cfg-retMinDays">Return Wait Floor (US: 60d · CA/UK/AU: 45d)</label>
+                <input type="number" id="cfg-retMinDays" min="15" max="90" value="60" />
               </div>
               <div class="field">
-                <label for="cfg-retMaxDays">Return Claim Cutoff (days)</label>
-                <input type="number" id="cfg-retMaxDays" min="60" max="365" value="105" />
+                <label for="cfg-retMaxDays">Return Claim Cutoff (US: 120d · CA/UK/AU: 105d)</label>
+                <input type="number" id="cfg-retMaxDays" min="60" max="365" value="120" />
               </div>
               <div class="field">
                 <label for="cfg-idrMaxDays">IDR Payout Dispute Window (days)</label>
@@ -395,7 +395,7 @@
             </p>
             <ul class="waitlist-points">
               <li>Local multi-page PDF factory invoice OCR → IDR Portal bulk sync</li>
-              <li>Automated weekly 60d / 45–105d deadline calendar before windows close</li>
+              <li>Automated weekly 60d / 60–120d deadline calendar before windows close</li>
               <li>Multi-marketplace support (US, CA, UK, DE, EU) with zero SP-API bot filing</li>
             </ul>
           </div>
@@ -428,10 +428,11 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>ClaimBasis · 100% Browser-Local Amazon FBA Reimbursement, IDR &amp; Cubiscan Audit — Zero Files Uploaded.</span>
-      <nav class="footer-links" aria-label="FBA Audit Guides">
-        <a href="idr-cost-audit.html">IDR Manufacturing Cost Guide</a>
-        <a href="cubiscan-audit.html">Cubiscan &amp; 2027 Fee Audit</a>
-        <a href="fba-reimbursement-checklist.html">2026 FBA Claim Checklist</a>
+      <nav class="footer-links" aria-label="FBA Audit Tools &amp; Guides">
+        <a href="cubiscan-audit.html">2027 Flat Fee &amp; Cubiscan Checker</a>
+        <a href="idr-cost-audit.html">IDR Cost &amp; CSV Generator</a>
+        <a href="fba-reimbursement-checklist.html">Claim Deadline Calculator &amp; SOP</a>
+        <a href="getida-alternative.html">GETIDA Alternative</a>
       </nav>
     </div>
   </footer>
